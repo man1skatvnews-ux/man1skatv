@@ -827,6 +827,31 @@ section h2 {
   gap: 0.5rem;
 }
 
+/* Foto dokumentasi di HP dan tablet (960px ke bawah): satu foto utama selebar kolom, sisanya dua per baris
+   dan lebih kecil. Susunannya sama dengan kolom kanan di layar lebar (blok di bawah). Kalau jumlah foto
+   sisanya ganjil, foto terakhir dilebarkan dengan rasio lebih pendek supaya baris terakhir tidak setengah kosong. */
+@media (max-width: 960px) {
+  .article-side .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    max-width: 42rem;
+  }
+  .article-side .gallery figure:first-child,
+  .article-side .gallery figure:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+  .article-side .gallery figure:last-child:nth-child(even) img {
+    aspect-ratio: 16 / 9;
+  }
+  /* foto kecil: ikon kaca pembesar ikut mengecil */
+  .article-side .gallery figure:not(:first-child) a::after {
+    right: 0.35rem;
+    bottom: 0.35rem;
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+}
+
 /* Halaman isi berita/program: foto dokumentasi di kolom kanan, sejajar dengan gambar sampul (dibuat berita-live.js).
    Di layar 960px ke bawah kolom kanan turun ke bawah isi, seperti susunan awal. */
 @media (min-width: 961px) {
