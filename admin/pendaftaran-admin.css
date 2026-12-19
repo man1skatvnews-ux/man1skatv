@@ -1,0 +1,21 @@
+/* Saklar buka/tutup pendaftaran kru di tampilan Seleksi panel operator. Dimuat setelah seleksi-admin.css.
+   Memakai ulang saklar ".check" dari admin.css (sama dengan "Terbitkan sekarang"); di sini hanya tata letak
+   keterangannya dan warna emas saat pendaftaran ditutup.
+   "only-seleksi" (di index.html) membuatnya hanya tampil di tampilan Seleksi, diatur seleksi-admin.css. */
+
+#saklar {
+  display: grid;
+  gap: 0.6rem;
+}
+#saklar .check small {
+  display: block;
+  margin-top: 0.1rem;
+}
+#saklar.tutup .check {
+  background: var(--gold-soft);
+  border-color: #f1d98f;
+}
+#saklar .check input:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

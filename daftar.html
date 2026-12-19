@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f5a16" />
+    <meta
+      name="description"
+      content="Daftar jadi kru MAN1SKA TV: pilih divisi, isi formulir, dan kirim."
+    />
+    <title>Daftar jadi kru - MAN1SKA TV</title>
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="footer.css" />
+    <link rel="stylesheet" href="navbar.css" />
+    <link rel="stylesheet" href="daftar.css" />
+    <link rel="stylesheet" href="pendaftaran.css" />
+    <script>
+      try {
+        if (localStorage.getItem("daftar-tutup") === "1")
+          document.documentElement.classList.add("daftar-tutup");
+      } catch (e) {}
+    </script>
+    <script
+      defer
+      src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js"
+      integrity="sha384-qEqAs1VsN9WH2myXDbiP2wGGIttL9bMRZBKCl54ZnzpDlVqbYANP9vMaoT/wvQcf"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="script.js"></script>
+    <script defer src="supabase-config.js"></script>
+    <script defer src="daftar.js"></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="navbar-logo"
+        ><img src="logo (1).webp" alt="MAN1SKA TV"
+      /></a>
+      <a href="index.html" class="back-btn"
+        ><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Kembali<span class="back-more"> ke beranda</span></a
+      >
+    </nav>
+
+    <header class="page-head">
+      <h1>Daftar jadi kru</h1>
+      <p class="lead saat-buka">
+        Isi formulir ini untuk bergabung dengan MAN1SKA TV. Pilih satu divisi
+        yang paling kamu minati.
+      </p>
+      <p class="lead saat-tutup">Pendaftaran kru sedang tidak dibuka.</p>
+    </header>
+
+    <section class="daftar">
+      <!-- Tampil menggantikan formulir selama pendaftaran ditutup lewat panel operator (kartunya sama dengan kartu hasil seleksi) -->
+      <div class="hasil-kartu saat-tutup" role="status">
+        <div class="hasil-blok">
+          <p class="hasil-label">Pendaftaran kru MAN1SKA TV</p>
+          <h2>Pendaftaran ditutup</h2>
+        </div>
+        <p class="hasil-divisi">Belum dibuka</p>
+        <div class="hasil-aksi">
+          <p class="tutup-ket">
+            Kabar pembukaan berikutnya kami umumkan di Instagram
+            <a
+              href="https://instagram.com/man1skatv"
+              target="_blank"
+              rel="noopener"
+              >@man1skatv</a
+            >.
+          </p>
+          <a class="btn" href="index.html">Kembali ke beranda</a>
+        </div>
+      </div>
+      <form id="daftar-form" class="daftar-form saat-buka">
+        <div class="f-row">
+          <div>
+            <label for="d-nama">Nama lengkap</label
+            ><input
+              id="d-nama"
+              name="nama"
+              type="text"
+              autocomplete="name"
+              maxlength="100"
+              required
+            />
+          </div>
+          <div>
+            <label for="d-kelas">Kelas</label
+            ><input
+              id="d-kelas"
+              name="kelas"
+              type="text"
+              maxlength="20"
+              required
+            />
+          </div>
+        </div>
+        <div class="f-row">
+          <div>
+            <label for="d-wa">No. WhatsApp</label
+            ><input
+              id="d-wa"
+              name="wa"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="08xxx"
+              required
+            />
+          </div>
+          <div>
+            <label for="d-ig">Instagram (boleh dikosongkan)</label
+            ><input
+              id="d-ig"
+              name="ig"
+              type="text"
+              maxlength="31"
+              placeholder="@akunmu"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+        <label for="d-divisi">Divisi pilihan</label>
+        <select id="d-divisi" name="divisi" required>
+          <option value="">Pilih divisi...</option>
+          <option>Reporter</option>
+          <option>Wartawan</option>
+          <option>Cameraman</option>
+          <option>Editor</option>
+          <option>Layouter</option>
+        </select>
+        <p id="divisi-ket" class="daftar-ket" aria-live="polite"></p>
+        <div class="hp" aria-hidden="true">
+          <label for="d-catatan">Jangan diisi</label
+          ><input
+            id="d-catatan"
+            name="catatan_admin"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+        <button type="submit" class="btn">Kirim pendaftaran</button>
+        <p
+          id="daftar-status"
+          class="form-status"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+      </form>
+      <p class="daftar-alt">
+        Hanya ingin kirim kritik atau saran? Pakai
+        <a href="index.html#contact">formulir di bagian Kontak</a>.
+      </p>
+    </section>
+
+    <footer>
+      <div class="footer-bottom">
+        <p class="credit">&copy; 2026 MAN1SKA TV. Semua hak dilindungi.</p>
+        <p class="credit">Kanal televisi MAN 1 Surakarta</p>
+      </div>
+    </footer>
+  </body>
+</html>

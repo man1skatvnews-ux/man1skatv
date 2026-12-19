@@ -1,0 +1,1030 @@
+/* Halaman divisi MAN1SKA TV. Dimuat SETELAH ../style.css (navbar dan footer tetap dari style.css).
+   Satu bentuk dipakai di mana-mana: lengkung, seperti jendela lengkung madrasah.
+   Foto anggota berbingkai lengkung, badge divisi sama, dan panel anggota naik seperti bukit. */
+
+.dv {
+  --dv-bg: #f7f9f4;
+  --dv-green: #0f5a16;
+  --dv-mint: #e9f4e6;
+  --dv-gold: #f2b824;
+  --dv-gold-soft: #fff6dc;
+  --dv-red: #d62828;
+  --dv-ink: #14261a;
+  --dv-muted: #485f4e;
+  --dv-arch: 50% 50% 1.2rem 1.2rem / 34% 34% 1.2rem 1.2rem;
+  --dv-dome: clamp(2.5rem, 6vw, 5rem);
+  --turun: 2rem; /* deretan foto di kepala halaman turun sebesar ini dari dasar teks */
+  --rail: calc(
+    clamp(6.5rem, 11vw, 10.5rem) * 3 + clamp(0.9rem, 1.8vw, 1.5rem) * 2 + 0.6rem
+  ); /* lebar tiga foto + jarak */
+  --dv-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --dv-text: "Barlow", system-ui, sans-serif;
+  background: var(--dv-bg);
+  color: var(--dv-ink);
+}
+
+/* ===== Kepala halaman ===== */
+.dv-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+  /* --nav-clear diisi divisi.js hanya kalau navbar menempel (fixed), supaya judul tidak tertutup */
+  padding: calc(var(--nav-clear, 0px) + clamp(2.5rem, 7vw, 5rem)) 7%
+    clamp(2.5rem, 6vw, 4.5rem);
+}
+.dv-head h1 {
+  margin: 0;
+  font: 800 clamp(3.4rem, 10vw, 7rem) / 0.92 var(--dv-display);
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--dv-green);
+}
+.dv-lead {
+  max-width: 34rem;
+  margin: 1.1rem 0 0;
+  font: 400 clamp(1.08rem, 2.2vw, 1.3rem) / 1.6 var(--dv-text);
+  color: var(--dv-muted);
+}
+
+/* Badge divisi: ikon di dalam bingkai lengkung, dengan garis emas yang bergeser ke bawah kanan */
+.dv-badge {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: clamp(7rem, 15vw, 11rem);
+  aspect-ratio: 4 / 5;
+  color: var(--dv-green);
+}
+.dv-badge::before,
+.dv-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--dv-arch);
+  z-index: -1;
+}
+.dv-badge::before {
+  border: 3px solid var(--dv-gold);
+  transform: translate(0.7rem, 0.7rem);
+}
+.dv-badge::after {
+  background: var(--dv-gold-soft);
+}
+.dv-badge svg {
+  width: 38%;
+  height: auto;
+  aspect-ratio: 1;
+  stroke-width: 1.6;
+}
+
+/* ===== Judul bagian ===== */
+/* "h2.dv-h2" dengan awalan .dv sengaja lebih kuat dari "section h2" dan "section h2.grow" di style.css,
+   yang menggambar batang merah sendiri (border-left / latar yang memanjang). Di sini batangnya dibuat ulang
+   berujung bulat lewat ::before, jadi punya style.css dimatikan supaya tidak dobel. */
+.dv h2.dv-h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.5rem;
+  padding-left: 0;
+  border-left: 0;
+  background: none;
+  font: 800 clamp(2rem, 4.5vw, 2.9rem) / 1 var(--dv-display);
+  font-style: normal;
+  text-transform: none;
+  color: var(--dv-ink);
+}
+.dv h2.dv-h2::before {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 1.1em;
+  border-radius: 999px;
+  background: var(--dv-red);
+}
+.dv h2.dv-h2 small {
+  margin-left: 0.35rem;
+  font: 600 1.05rem / 1 var(--dv-text);
+  color: var(--dv-muted);
+}
+
+/* ===== Tugas utama ===== */
+.dv-tugas {
+  padding: 0 7% clamp(3rem, 7vw, 5rem);
+}
+.dv-tugas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 5vw, 3rem) clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.dv-kolom {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Perlengkapan: kapsul emas muda, warna yang sama dengan badge dan kotak fun fact */
+.dv-gear {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-width: 44rem;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+.dv-gear li {
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  background: var(--dv-gold-soft);
+  font: 600 1.05rem / 1.2 var(--dv-text);
+  color: var(--dv-ink);
+}
+
+/* Tautan ke daftar anggota: ikon bulat emas + teks, sama seperti tautan Instagram di kartu anggota.
+   Letaknya di dasar kolom kanan, jadi sejajar dengan baris tugas terakhir. */
+.dv-lompat {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: auto;
+  font: 600 1.05rem / 1 var(--dv-text);
+  color: var(--dv-ink);
+  text-decoration: none;
+}
+.dv-lompat i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--dv-gold);
+  transition: transform 0.25s;
+}
+.dv-lompat svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: var(--dv-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dv-lompat:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.dv-lompat:hover i {
+  transform: translateY(0.18rem);
+}
+.dv-lompat:focus-visible {
+  outline: 3px solid var(--dv-gold);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dv-lompat i {
+    transition: none;
+  }
+  .dv-lompat:hover i {
+    transform: none;
+  }
+}
+
+/* ===== Foto kegiatan di kepala halaman =====
+   Sampai tiga jendela lengkung, bentuk dan garis emasnya sama dengan foto anggota. Yang tengah naik sedikit.
+   Kalau tidak ada foto yang terbaca, badge ikon divisi tampil seperti semula. */
+.dv-head {
+  padding-bottom: clamp(2rem, 4.5vw, 3.25rem);
+}
+.dv-badge,
+.dv-jendela {
+  grid-column: 2;
+  grid-row: 1;
+}
+.dv-head:has(.dv-jendela) .dv-badge {
+  display: none;
+}
+.dv-jendela {
+  --w: clamp(6.5rem, 11vw, 10.5rem);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.9rem, 1.8vw, 1.5rem);
+  padding: 0 0.6rem 0.6rem 0;
+  margin-bottom: calc(var(--turun) * -1);
+  justify-content: flex-end;
+} /* turun dari dasar teks */
+.dv-jendela[data-n="2"] {
+  --w: clamp(7.5rem, 13vw, 12rem);
+}
+.dv-jendela[data-n="1"] {
+  --w: clamp(9rem, 17vw, 15rem);
+}
+.dv-jf {
+  position: relative;
+  isolation: isolate;
+  width: var(--w);
+  margin: 0;
+}
+.dv-jf::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 3px solid var(--dv-gold);
+  border-radius: var(--dv-arch);
+  transform: translate(0.5rem, 0.5rem);
+}
+.dv-jf img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: var(--dv-arch);
+  background: #cfe4c9;
+  box-shadow: 0 18px 28px -18px rgba(15, 90, 22, 0.55);
+  color: transparent;
+}
+.dv-jendela[data-n="3"] .dv-jf:nth-child(2) {
+  margin-bottom: clamp(1.2rem, 2.6vw, 2.2rem);
+}
+.dv-jendela[data-n="2"] .dv-jf:nth-child(2) {
+  margin-bottom: clamp(1rem, 2.2vw, 1.8rem);
+}
+/* Layar sempit: foto pindah ke bawah teks supaya judul tidak terdesak */
+@media (max-width: 1279px) {
+  .dv-head:has(.dv-jendela) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dv-head:has(.dv-jendela) .dv-jendela {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .dv-jendela,
+  .dv-jendela[data-n] {
+    --w: clamp(5.5rem, 24vw, 9rem);
+  }
+  .dv-jendela {
+    margin-bottom: 0;
+  }
+}
+
+/* Layar lebar: tugas di kiri, perlengkapan di kanan dan turun sedikit */
+@media (min-width: 1000px) {
+  .dv-tugas {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .dv-tugas {
+    align-items: stretch;
+  } /* dua kolom sama tinggi, supaya tautan di kolom kanan bisa rata dengan baris tugas terakhir */
+}
+/* Mulai 1280px: kolom kanan selebar deretan foto, jadi batang merah Perlengkapan lurus dengan foto pertama */
+@media (min-width: 1280px) {
+  .dv-head:has(.dv-jendela) {
+    grid-template-columns: minmax(0, 1fr) var(--rail);
+  }
+  .dv-tugas {
+    grid-template-columns: minmax(0, 1fr) var(--rail);
+  }
+}
+.dv-tasks {
+  display: grid;
+  gap: 0.95rem;
+  max-width: 44rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dv-tasks li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  font: 500 clamp(1.1rem, 2.2vw, 1.3rem) / 1.5 var(--dv-text);
+  color: var(--dv-ink);
+}
+/* penanda berupa lengkung mungil, bukan titik biasa */
+.dv-tasks li::before {
+  content: "";
+  width: 0.85rem;
+  height: 1.05rem;
+  margin-top: calc((1.5em - 1.05rem) / 2);
+  border-radius: 999px 999px 0.22rem 0.22rem;
+  background: var(--dv-gold);
+}
+
+/* ===== Panel anggota: naik seperti bukit ===== */
+.dv-anggota {
+  padding: calc(var(--dv-dome) + 1.25rem) 7% clamp(3rem, 7vw, 5rem);
+  background: var(--dv-mint);
+  border-radius: 50% 50% 0 0 / var(--dv-dome) var(--dv-dome) 0 0;
+}
+
+.dv-grid {
+  --cols: 2;
+  --drop: 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 16rem));
+  justify-content: space-between;
+  gap: 2.4rem 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 560px) {
+  .dv-grid {
+    --cols: 3;
+    --drop: 2.2rem;
+  }
+}
+@media (min-width: 960px) {
+  .dv-grid {
+    --cols: 4;
+  }
+}
+
+/* kolom selang-seling turun sedikit, supaya barisnya tidak seperti kotak-kotak rapat */
+@media (max-width: 559px) {
+  .dv-card:nth-child(even) {
+    margin-top: var(--drop);
+  }
+}
+@media (min-width: 560px) and (max-width: 959px) {
+  .dv-card:nth-child(3n + 2) {
+    margin-top: var(--drop);
+  }
+}
+@media (min-width: 960px) {
+  .dv-card:nth-child(even) {
+    margin-top: var(--drop);
+  }
+}
+
+.dv-card {
+  position: relative; /* tombol .dv-buka menutupi seluruh kartu */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 16rem;
+  animation: dv-in 0.6s both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes dv-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Bingkai foto: kubah di atas, sudut bawah membulat, garis emas bergeser di belakangnya */
+.dv-frame {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+.dv-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 3px solid var(--dv-gold);
+  border-radius: var(--dv-arch);
+  transform: translate(0.6rem, 0.6rem);
+  transition: transform 0.35s ease;
+}
+.dv-card:hover .dv-frame::before {
+  transform: translate(0.3rem, 0.3rem);
+}
+
+.dv-foto {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  background: #cfe4c9;
+  border-radius: var(--dv-arch);
+  box-shadow: 0 18px 28px -18px rgba(15, 90, 22, 0.55);
+}
+.dv-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+.dv-foto.is-kosong {
+  display: grid;
+  place-items: center;
+  font: 800 clamp(3rem, 8vw, 4.5rem) / 1 var(--dv-display);
+  color: var(--dv-green);
+}
+
+/* Nama: kapsul hijau yang menimpa tepi bawah foto. Titik merah menggantikan garis merah lama. */
+.dv-nama {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  max-width: 94%;
+  margin: -1.4rem 0 0;
+  padding: 0.55rem 1.15rem 0.6rem 0.95rem;
+  border-radius: 1.5rem;
+  background: var(--dv-green);
+  color: #fff;
+  font: 700 clamp(1.15rem, 2.4vw, 1.5rem) / 1.1 var(--dv-display);
+  font-style: normal;
+  text-transform: none;
+  text-align: left;
+  text-wrap: balance;
+  box-shadow: 0 10px 18px -10px rgba(15, 90, 22, 0.75);
+}
+.dv-nama::before {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--dv-red);
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* Instagram: ikon bulat emas + nama akun, tanpa kotak */
+.dv-ig {
+  position: relative;
+  z-index: 3; /* di atas tombol .dv-buka, jadi link Instagram tetap bisa diklik sendiri */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+  font: 600 1rem / 1 var(--dv-text);
+  color: var(--dv-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.dv-ig i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--dv-gold);
+}
+.dv-ig svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: var(--dv-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dv-ig:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.dv-ig:focus-visible,
+.dv-lain a:focus-visible {
+  outline: 3px solid var(--dv-gold);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* Kartu bisa diklik: tombol tak terlihat menutupi kartu, tanda "+" emas di foto menunjukkan bahwa kartunya bisa dibuka */
+.dv-buka {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dv-arch);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.dv-buka:focus-visible {
+  outline: 3px solid var(--dv-gold);
+  outline-offset: 5px;
+}
+.dv-bisa .dv-frame::after {
+  content: "";
+  position: absolute;
+  right: 0.65rem;
+  bottom: 2.3rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--dv-ink), var(--dv-ink)) center / 0.85rem 2px no-repeat,
+    linear-gradient(var(--dv-ink), var(--dv-ink)) center / 2px 0.85rem no-repeat,
+    var(--dv-gold);
+  box-shadow: 0 6px 12px -6px rgba(15, 40, 20, 0.6);
+  transition: transform 0.3s;
+}
+.dv-bisa:hover .dv-frame::after,
+.dv-bisa:has(.dv-buka:focus-visible) .dv-frame::after {
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* Memuat, kosong, gagal */
+.dv-sk {
+  animation: none;
+  pointer-events: none;
+}
+.dv-sk .dv-foto {
+  animation: dv-pulse 1.4s ease-in-out infinite;
+  box-shadow: none;
+}
+@keyframes dv-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+.dv-info {
+  grid-column: 1 / -1;
+  max-width: 34rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: 1.4rem;
+  background: #fff;
+  font: 500 1.1rem / 1.5 var(--dv-text);
+  color: var(--dv-muted);
+}
+
+/* ===== Divisi lain ===== */
+.dv-lain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.7rem;
+  margin-top: clamp(3rem, 7vw, 4.5rem);
+}
+.dv-lain:empty {
+  display: none;
+}
+.dv-lain p {
+  margin: 0 0.5rem 0 0;
+  font: 600 1.05rem / 1 var(--dv-text);
+  color: var(--dv-muted);
+}
+.dv-lain a {
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--dv-green);
+  font: 700 1.05rem / 1 var(--dv-text);
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.dv-lain a:hover {
+  background: var(--dv-green);
+  color: #fff;
+}
+
+/* ===== Pop up profil anggota (dibuat divisi.js saat kartu diklik) =====
+   Dua kolom seperti kartu identitas kru. Kiri hijau berisi identitas: foto lengkung, nama, divisi, Instagram.
+   Kanan putih berisi isinya: deretan foto lain (sampai 3), lalu kata-kata dan fun fact. Saat dibuka, pop up tumbuh dari foto kartu yang diklik
+   dan halaman di belakangnya mengabur.
+   Mau blur lebih kuat/lemah? Ubah 10px di .dv-latar. Mau pop up lebih lebar? Ubah 52rem di .dv-kartu.
+   Lama animasi buka/tutup (560/340 ms) ada di divisi.js, fungsi buka() dan tutup(). */
+
+/* Halaman di belakang tidak ikut menggulir selama pop up terbuka */
+html.dv-kunci {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.dv-modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--dv-ink);
+  font-family: var(--dv-text);
+}
+.dv-modal[open] {
+  display: grid;
+  place-items: center;
+}
+.dv-modal::backdrop {
+  background: transparent;
+}
+
+/* Latar: semua yang ada di belakang pop up (halaman dan navbar) mengabur dan meredup */
+.dv-latar {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 40, 14, 0.5);
+  touch-action: none; /* geseran jari di area redup tidak menggulir halaman di belakang */
+  -webkit-backdrop-filter: blur(10px) saturate(0.85);
+  backdrop-filter: blur(10px) saturate(0.85);
+}
+.dv-modal[open] .dv-latar {
+  animation: dv-latar-masuk 0.4s ease-out;
+}
+@keyframes dv-latar-masuk {
+  from {
+    opacity: 0;
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+  }
+}
+
+.dv-kartu {
+  position: relative;
+  display: flex;
+  width: min(52rem, 100%);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden;
+  border-radius: 1.8rem;
+  background: #fff;
+  box-shadow: 0 2rem 4rem -1rem rgba(8, 40, 14, 0.65);
+}
+
+/* Tombol tutup: bulat emas seperti ikon Instagram dan tanda "+" di kartu */
+.dv-tutup {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dv-gold);
+  color: var(--dv-ink);
+  box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.25s;
+}
+.dv-tutup:hover {
+  background: var(--dv-red);
+  color: #fff;
+  transform: rotate(90deg);
+}
+.dv-tutup:focus-visible {
+  outline: 3px solid var(--dv-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+.dv-tutup svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* Isi pop up. Layar sempit: identitas di atas, isi di bawahnya. Isinya menggulir sendiri kalau lebih tinggi dari layar. */
+.dv-gulir {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+/* Kiri: identitas. Foto lengkung dengan garis emas yang sama dengan kartu di daftar. Di HP foto di kiri dan nama di kanannya. */
+.dv-kiri {
+  background: var(--dv-green);
+  color: #fff;
+  padding: 1.5rem 1.4rem 1.7rem;
+}
+.dv-kiri-isi {
+  display: grid;
+  grid-template-columns: 7.4rem minmax(0, 1fr);
+  column-gap: 1.3rem;
+  align-items: center;
+}
+.dv-kiri .dv-frame {
+  width: 100%;
+}
+.dv-kiri .dv-foto {
+  box-shadow: none;
+} /* bayangan hijau milik kartu daftar tidak dipakai di sini */
+.dv-pid {
+  min-width: 0;
+  padding-top: 2.3rem;
+} /* di HP: teks mulai di bawah tombol tutup */
+
+/* Nama lengkap, dengan garis emas pendek di bawahnya seperti grafis nama di layar TV */
+.dv-pid h3 {
+  margin: 0;
+  font: 800 clamp(1.9rem, 7vw, 2.4rem) / 0.98 var(--dv-display);
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: -0.005em;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.dv-pid h3::after {
+  content: "";
+  display: block;
+  width: 2.6rem;
+  height: 0.28rem;
+  margin-top: 0.75rem;
+  border-radius: 999px;
+  background: var(--dv-gold);
+}
+
+/* Divisi, dengan titik merah seperti lampu REC di kamera: berkedip tiga kali saat pop up terbuka, lalu diam */
+.dv-pdivisi {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.8rem 0 0;
+  font: 700 1.05rem / 1.1 var(--dv-text);
+  color: var(--dv-gold);
+}
+.dv-pdivisi::before {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #ff4b3e;
+}
+.dv-kiri .dv-ig {
+  margin-top: 0.8rem;
+  color: #fff;
+}
+
+/* Kanan: isi. Kata-kata dibiarkan besar sebagai huruf, tanpa kotak. */
+.dv-pisi {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.9rem 1.4rem 2rem;
+}
+
+/* Foto lain: sampai tiga, berjajar sama lebar seperti deretan jendela lengkung madrasah.
+   Bentuknya sama dengan foto utama, tapi tanpa garis emas, supaya foto utama tetap paling menonjol.
+   Kalau fotonya cuma satu atau dua, jendelanya melebar sehingga tinggi deretan tetap sama. */
+.dv-galeri {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(0.55rem, 1.6vw, 0.9rem);
+  margin: 0 0 2rem;
+}
+.dv-gfoto {
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--dv-arch);
+  background: #cfe4c9;
+}
+.dv-galeri[data-n="2"] .dv-gfoto {
+  aspect-ratio: 5 / 4;
+}
+/* Satu foto: jendela lebar dengan lengkung di kedua ujung, bukan kubah gepeng */
+.dv-galeri[data-n="1"] .dv-gfoto {
+  aspect-ratio: 5 / 2;
+  border-radius: 7rem 7rem 1.2rem 1.2rem / 4.5rem 4.5rem 1.2rem 1.2rem;
+}
+.dv-gfoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.dv-galeri + .dv-fakta {
+  margin-top: 0;
+}
+
+.dv-kata {
+  margin: 0;
+}
+.dv-kata::before {
+  content: "";
+  display: block;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-bottom: 0.5rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2b824'%3E%3Ccircle cx='7.2' cy='15.2' r='3.4'/%3E%3Ccircle cx='16.8' cy='15.2' r='3.4'/%3E%3Cpath d='M3.8 15.2C3.8 10.4 6 7.2 9.8 5.8l.9 1.9C8.9 8.6 8 10 7.8 11.9z'/%3E%3Cpath d='M13.4 15.2C13.4 10.4 15.6 7.2 19.4 5.8l.9 1.9c-1.8.9-2.7 2.3-2.9 4.2z'/%3E%3C/svg%3E")
+    left top / contain no-repeat;
+}
+.dv-kata p {
+  font: 700 clamp(1.8rem, 6vw, 2.4rem) / 1.08 var(--dv-display);
+  color: var(--dv-ink);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.dv-kata.dv-panjang p {
+  font-size: clamp(1.4rem, 4.6vw, 1.75rem);
+  line-height: 1.18;
+} /* kata-kata yang panjang diperkecil supaya tidak memenuhi pop up */
+
+/* Fun fact: map berlabel merah, seperti label di grafis berita */
+.dv-fakta {
+  margin-top: 2rem;
+}
+.dv-fakta:first-child {
+  margin-top: 0;
+}
+.dv-fakta h4 {
+  width: fit-content;
+  margin: 0;
+  padding: 0.35rem 0.95rem 0.3rem;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: var(--dv-red);
+  color: #fff;
+  font: 800 1.25rem / 1 var(--dv-display);
+}
+.dv-fakta p {
+  padding: 1rem 1.25rem 1.15rem;
+  border-radius: 0 1.2rem 1.2rem 1.2rem;
+  background: var(--dv-gold-soft);
+  font: 500 1.08rem / 1.55 var(--dv-text);
+  color: var(--dv-ink);
+  overflow-wrap: anywhere;
+}
+
+.dv-kosong {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border: 2px dashed rgba(15, 90, 22, 0.3);
+  border-radius: 1.2rem;
+  font: 500 1.05rem / 1.5 var(--dv-text);
+  color: var(--dv-muted);
+}
+
+/* Gerakan saat dibuka: foto terangkat seperti jendela, garis emas bergeser ke posisinya, nama menyapu masuk dari kiri
+   seperti grafis nama di TV, sisanya naik berurutan */
+.dv-modal[open] .dv-kiri .dv-foto {
+  animation: dv-jendela 0.75s cubic-bezier(0.2, 0.85, 0.25, 1) 0.15s backwards;
+}
+@keyframes dv-jendela {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.dv-modal[open] .dv-kiri .dv-frame::before {
+  animation: dv-garis 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.15) 0.3s backwards;
+}
+@keyframes dv-garis {
+  from {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+}
+.dv-modal[open] .dv-pid h3 {
+  animation: dv-sapu 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.32s backwards;
+}
+@keyframes dv-sapu {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.dv-modal[open] .dv-pdivisi,
+.dv-modal[open] .dv-kiri .dv-ig,
+.dv-modal[open] .dv-pisi > * {
+  animation: dv-naik 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+}
+.dv-modal[open] .dv-pdivisi {
+  animation-delay: 0.5s;
+}
+.dv-modal[open] .dv-kiri .dv-ig {
+  animation-delay: 0.58s;
+}
+.dv-modal[open] .dv-pisi > :nth-child(1) {
+  animation-delay: 0.5s;
+}
+.dv-modal[open] .dv-pisi > :nth-child(2) {
+  animation-delay: 0.62s;
+}
+.dv-modal[open] .dv-pisi > :nth-child(3) {
+  animation-delay: 0.74s;
+}
+/* Foto lain terangkat satu per satu dari bawah, seperti foto utama, sebelum kata-kata naik */
+.dv-modal[open] .dv-pisi > .dv-galeri {
+  animation: none;
+}
+.dv-modal[open] .dv-gfoto {
+  animation: dv-jendela 0.7s cubic-bezier(0.2, 0.85, 0.25, 1) backwards;
+}
+.dv-modal[open] .dv-gfoto:nth-child(1) {
+  animation-delay: 0.28s;
+}
+.dv-modal[open] .dv-gfoto:nth-child(2) {
+  animation-delay: 0.38s;
+}
+.dv-modal[open] .dv-gfoto:nth-child(3) {
+  animation-delay: 0.48s;
+}
+@keyframes dv-naik {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+}
+.dv-modal[open] .dv-pdivisi::before {
+  animation: dv-rec 0.8s ease-in-out 0.9s 3;
+}
+@keyframes dv-rec {
+  50% {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+}
+
+/* ===== Layar kecil ===== */
+@media (max-width: 639px) {
+  .dv-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dv-badge {
+    display: none;
+  }
+  .dv-frame::before {
+    transform: translate(0.45rem, 0.45rem);
+  }
+}
+
+/* Layar lebar: identitas di kiri, isi di kanan. Kalau isinya panjang dan digulir, identitas tetap menempel di atas. */
+@media (min-width: 640px) {
+  .dv-gulir {
+    grid-template-columns: 19rem minmax(0, 1fr);
+  }
+  .dv-kiri {
+    padding: 2.6rem 2.4rem 2.6rem 2.2rem;
+  }
+  .dv-kiri-isi {
+    display: block;
+    position: sticky;
+    top: 2.6rem;
+  }
+  .dv-pid {
+    margin-top: 1.9rem;
+    padding-top: 0;
+  }
+  .dv-pid h3 {
+    font-size: clamp(2.1rem, 3.4vw, 2.5rem);
+  }
+  .dv-pisi {
+    padding: 3.6rem 2.6rem 2.6rem 2.8rem;
+  }
+  /* Ada foto lain: deretan foto sejajar dengan puncak foto utama di kiri.
+     Tombol tutup jatuh di sudut kosong di luar lengkung jendela ketiga. */
+  .dv-pisi.dv-ada-galeri {
+    justify-content: flex-start;
+    padding-top: 2.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-card,
+  .dv-sk .dv-foto {
+    animation: none;
+  }
+  .dv-frame::before,
+  .dv-bisa .dv-frame::after,
+  .dv-tutup {
+    transition: none;
+  }
+  .dv-tutup:hover {
+    transform: none;
+  }
+  .dv-modal *,
+  .dv-modal *::before,
+  .dv-modal *::after {
+    animation: none !important;
+  }
+}

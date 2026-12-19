@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0f5a16" />
+    <title>Panel Operator - MAN1SKA TV</title>
+    <link rel="icon" type="image/png" href="../icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="anggota-admin.css" />
+    <link rel="stylesheet" href="seleksi-admin.css" />
+    <link rel="stylesheet" href="pendaftaran-admin.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="../supabase-config.js"></script>
+    <script defer src="admin.js"></script>
+    <script defer src="anggota-admin.js"></script>
+    <script defer src="seleksi-admin.js"></script>
+    <script defer src="pendaftaran-admin.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand">
+        <img
+          src="../icon.png"
+          alt=""
+          width="40"
+          height="40"
+          onerror="this.hidden = true"
+        />
+        <div class="brand-tx">
+          <strong>Panel Operator</strong><span>MAN1SKA TV</span>
+        </div>
+      </div>
+      <div class="bar-r">
+        <span class="who" id="who" hidden></span>
+        <a class="site" href="../index.html" target="_blank" rel="noopener"
+          >Lihat web</a
+        >
+        <button id="logout" type="button" hidden></button>
+      </div>
+    </header>
+    <main>
+      <form id="login" class="card login">
+        <div class="login-hero">
+          <span class="lock"
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+          </span>
+          <h1>Masuk</h1>
+          <p>Khusus operator MAN1SKA TV</p>
+        </div>
+        <div class="login-body">
+          <label
+            >Email<input
+              type="email"
+              name="email"
+              required
+              autocomplete="username"
+          /></label>
+          <label
+            >Kata sandi<input
+              type="password"
+              name="password"
+              required
+              autocomplete="current-password"
+          /></label>
+          <button class="btn" id="login-btn">Masuk</button>
+          <p class="msg" id="login-msg" role="alert"></p>
+        </div>
+      </form>
+
+      <div id="panel" hidden>
+        <div class="stats" id="stats" aria-label="Ringkasan konten"></div>
+
+        <div class="grid">
+          <section class="card" id="editor">
+            <div class="card-head only-konten">
+              <h1 id="form-title">Buat Berita baru</h1>
+              <span class="badge-edit" id="edit-badge" hidden>Mode ubah</span>
+            </div>
+            <div class="card-head only-anggota">
+              <h1 id="member-title">Tambah anggota</h1>
+              <span class="badge-edit" id="member-badge" hidden>Mode ubah</span>
+            </div>
+            <div class="card-head only-seleksi">
+              <h1 id="seleksi-title">Tambah hasil seleksi</h1>
+              <span class="badge-edit" id="seleksi-badge" hidden>Mode ubah</span>
+            </div>
+            <div
+              class="types"
+              id="types"
+              role="group"
+              aria-label="Jenis konten"
+            ></div>
+
+            <!-- Saklar buka/tutup pendaftaran kru (diurus pendaftaran-admin.js). Hanya tampil di tampilan Seleksi. -->
+            <div class="only-seleksi" id="saklar">
+              <label class="check">
+                <input type="checkbox" id="saklar-sw" role="switch" disabled />
+                <span>
+                  <span id="saklar-label">Pendaftaran kru</span>
+                  <small id="saklar-ket" role="status">Memuat...</small>
+                </span>
+              </label>
+              <p class="msg" id="saklar-msg" role="status"></p>
+            </div>
+
+            <form id="post" class="only-konten" autocomplete="off">
+              <div class="row">
+                <label data-for="berita"
+                  >Kategori
+                  <select name="jenis">
+                    <option>Berita</option>
+                    <option>Vlog</option>
+                    <option>Dokumentasi</option>
+                  </select>
+                </label>
+                <label
+                  ><span id="l-tgl">Tanggal</span
+                  ><input type="date" name="tanggal" required
+                /></label>
+              </div>
+
+              <label data-for="instagram"
+                >Link Reels atau postingan Instagram
+                <input
+                  type="url"
+                  name="ig"
+                  required
+                  placeholder="https://www.instagram.com/reel/..."
+                />
+              </label>
+              <label data-for="youtube"
+                >Link video YouTube
+                <input
+                  type="url"
+                  name="youtube"
+                  required
+                  placeholder="https://www.youtube.com/watch?v=..."
+                />
+                <img class="prev" id="yt-prev" alt="Sampul video" hidden />
+              </label>
+
+              <label
+                ><span id="l-judul">Judul</span
+                ><input name="judul" required maxlength="120"
+              /></label>
+              <label data-for="berita program"
+                >Ringkasan singkat <small>(tampil di kartu)</small>
+                <textarea
+                  name="ringkasan"
+                  rows="2"
+                  maxlength="180"
+                  required
+                ></textarea>
+              </label>
+              <label data-for="berita program"
+                ><span id="l-isi">Isi berita</span>
+                <small>(tekan Enter dua kali untuk paragraf baru)</small>
+                <textarea name="isi" rows="8"></textarea>
+              </label>
+
+              <label data-for="berita program instagram"
+                ><span id="l-cover">Foto sampul</span>
+                <input type="file" name="cover" accept="image/*" />
+                <img
+                  class="prev"
+                  id="cover-prev"
+                  alt="Pratinjau sampul"
+                  hidden
+                />
+              </label>
+              <label data-for="berita program"
+                >Foto dokumentasi <small>(boleh banyak sekaligus)</small>
+                <input type="file" name="foto" accept="image/*" multiple />
+              </label>
+
+              <details data-for="berita program" id="links">
+                <summary>Tautan video (boleh kosong)</summary>
+                <label
+                  >Link Reels Instagram<input
+                    type="url"
+                    name="x_ig"
+                    placeholder="https://www.instagram.com/reel/..."
+                /></label>
+                <label
+                  >Link TikTok<input
+                    type="url"
+                    name="x_tiktok"
+                    placeholder="https://www.tiktok.com/..."
+                /></label>
+                <label
+                  >Link YouTube<input
+                    type="url"
+                    name="x_youtube"
+                    placeholder="https://www.youtube.com/watch?v=..."
+                /></label>
+                <p class="hint">
+                  Tombolnya muncul di halaman berita. Link Instagram dan YouTube
+                  juga ikut masuk ke galeri masing-masing.
+                </p>
+              </details>
+
+              <label class="check"
+                ><input type="checkbox" name="terbit" checked /><span
+                  >Terbitkan sekarang
+                  <small>(matikan untuk menyimpan sebagai draf)</small></span
+                ></label
+              >
+
+              <p class="msg" id="post-msg" role="status"></p>
+              <div class="actions">
+                <button class="btn" id="save">Simpan</button>
+                <button class="btn ghost" id="cancel" type="button" hidden>
+                  Batal ubah
+                </button>
+              </div>
+            </form>
+
+            <!-- Anggota divisi (diurus anggota-admin.js) -->
+            <form id="member" class="only-anggota" autocomplete="off">
+              <div class="member-fields">
+                <div class="photo-col">
+                  <div class="frame" id="frame">
+                    <img
+                      id="photo-prev"
+                      alt="Pratinjau foto anggota"
+                      draggable="false"
+                      hidden
+                    />
+                    <span id="photo-empty">Belum ada foto</span>
+                  </div>
+                  <label
+                    ><span>Foto anggota <small>(boleh menyusul)</small></span>
+                    <input type="file" name="foto" accept="image/*" />
+                  </label>
+                  <p class="hint" id="drag-hint" hidden>
+                    Seret fotonya (atau pakai tombol panah) sampai wajahnya pas
+                    di bingkai.
+                  </p>
+                </div>
+
+                <div class="text-col">
+                  <label
+                    ><span>Nama <small>(tampil di kartu)</small></span>
+                    <input name="nama" required maxlength="60" />
+                  </label>
+                  <label
+                    >Divisi
+                    <select name="divisi"></select>
+                  </label>
+                  <label
+                    ><span>Instagram <small>(boleh kosong)</small></span>
+                    <input
+                      name="instagram"
+                      placeholder="@namaakun"
+                      maxlength="120"
+                      autocapitalize="off"
+                      spellcheck="false"
+                    />
+                  </label>
+                  <label
+                    ><span
+                      >Urutan tampil <small>(angka kecil di depan)</small></span
+                    >
+                    <input
+                      type="number"
+                      name="urutan"
+                      min="0"
+                      max="999"
+                      step="1"
+                      placeholder="0"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <!-- Isi pop up yang muncul saat kartu anggota diklik di halaman divisi -->
+              <div class="profile-fields">
+                <p class="group-title">
+                  Isi pop up profil
+                  <small
+                    >(muncul saat kartu anggota diklik; semuanya boleh
+                    kosong)</small
+                  >
+                </p>
+                <label
+                  >Nama lengkap
+                  <input
+                    name="nama_lengkap"
+                    maxlength="100"
+                    placeholder="Kalau kosong, pakai nama di atas"
+                  />
+                </label>
+                <!-- Foto lain: sampai 3, tampil berjajar di atas kata-kata (petaknya dibuat anggota-admin.js) -->
+                <div class="gal-field" role="group" aria-labelledby="gal-title">
+                  <p class="gal-title" id="gal-title">
+                    Foto lain
+                    <small>(sampai 3, tampil berjajar di atas kata-kata)</small>
+                  </p>
+                  <div class="gal-slots" id="gal-slots"></div>
+                </div>
+                <label
+                  >Kata-kata
+                  <textarea
+                    name="kata_kata"
+                    rows="2"
+                    maxlength="250"
+                    placeholder="Tanpa tanda kutip, tanda kutipnya dipasang otomatis"
+                  ></textarea>
+                </label>
+                <label
+                  >Fun fact
+                  <textarea
+                    name="fun_fact"
+                    rows="3"
+                    maxlength="350"
+                    placeholder="Hal unik tentang anggota ini"
+                  ></textarea>
+                </label>
+              </div>
+
+              <p class="msg" id="member-msg" role="status"></p>
+              <div class="actions">
+                <button class="btn" id="member-save">Simpan anggota</button>
+                <button
+                  class="btn ghost"
+                  id="member-cancel"
+                  type="button"
+                  hidden
+                >
+                  Batal ubah
+                </button>
+              </div>
+            </form>
+
+            <!-- Yang lolos seleksi (diurus seleksi-admin.js). Daftarnya tidak tampil di web. -->
+            <p class="hint only-seleksi">
+              Masukkan semua pendaftar yang hasilnya mau diumumkan, yang lolos
+              maupun yang tidak. Nomor yang tidak dimasukkan hanya akan melihat
+              "belum ada hasil". Daftar ini tidak tampil di web. Tiap nama
+              berlaku 7 hari sejak ditambahkan; setelah itu tidak bisa dicek
+              lagi dan dihapus otomatis.
+            </p>
+            <form id="seleksi" class="only-seleksi" autocomplete="off">
+              <label
+                >Nama
+                <input name="nama" required maxlength="100" />
+              </label>
+              <div class="row">
+                <label
+                  >No. WhatsApp
+                  <input
+                    name="wa"
+                    type="tel"
+                    inputmode="tel"
+                    required
+                    placeholder="08xxx"
+                  />
+                </label>
+                <label
+                  >Divisi
+                  <select name="divisi"></select>
+                </label>
+              </div>
+              <fieldset class="sel-pilih">
+                <legend>Hasil seleksi</legend>
+                <div class="sel-opsi">
+                  <label class="opt ok">
+                    <input type="radio" name="lolos" value="1" checked />
+                    <span>Lolos</span>
+                  </label>
+                  <label class="opt no">
+                    <input type="radio" name="lolos" value="0" />
+                    <span>Tidak lolos</span>
+                  </label>
+                </div>
+              </fieldset>
+              <p class="hint">
+                Pendaftar mengecek hasilnya dengan nomor ini, jadi harus sama
+                dengan yang mereka isi saat mendaftar. Yang tidak lolos tetap
+                bisa membuka halaman hasil dan melihat statusnya.
+              </p>
+
+              <p class="msg" id="seleksi-msg" role="status"></p>
+              <div class="actions">
+                <button class="btn" id="seleksi-save">Simpan nama</button>
+                <button
+                  class="btn ghost"
+                  id="seleksi-cancel"
+                  type="button"
+                  hidden
+                >
+                  Batal ubah
+                </button>
+              </div>
+            </form>
+
+            <details class="only-seleksi">
+              <summary>Tempel banyak nama sekaligus</summary>
+              <form id="seleksi-banyak" autocomplete="off">
+                <label
+                  >Status untuk semua baris
+                  <select id="seleksi-banyak-lolos">
+                    <option value="1">Lolos</option>
+                    <option value="0">Tidak lolos</option>
+                  </select>
+                </label>
+                <label
+                  ><span
+                    >Satu orang per baris
+                    <small>(boleh langsung dari Google Sheets)</small></span
+                  >
+                  <textarea
+                    id="seleksi-data"
+                    rows="6"
+                    wrap="off"
+                    spellcheck="false"
+                    required
+                    placeholder="Nama | 08123456789 | Reporter"
+                  ></textarea>
+                </label>
+                <p class="hint">
+                  Bentuknya <b>Nama | 08123456789 | Reporter</b>. Divisinya:
+                  reporter, wartawan, cameraman, editor, atau layouter. Baris
+                  utuh dari Google Sheets (cap waktu, nama, kelas, WA,
+                  Instagram, divisi) juga bisa ditempel apa adanya. Nomor yang
+                  sudah ada di daftar dilewati. Mau status berbeda per baris?
+                  Tulis <b>lolos</b> atau <b>tidak lolos</b> di kolom paling
+                  akhir baris itu, misalnya
+                  <b>Nama | 08123456789 | Reporter | Tidak lolos</b>.
+                </p>
+                <p class="msg" id="seleksi-banyak-msg" role="status"></p>
+                <button class="btn" id="seleksi-banyak-save">
+                  Tambah semua
+                </button>
+              </form>
+            </details>
+          </section>
+
+          <section class="card list-card only-konten">
+            <h2>Konten yang sudah dibuat</h2>
+            <div
+              class="tabs"
+              id="tabs"
+              role="group"
+              aria-label="Filter daftar"
+            ></div>
+            <p class="msg" id="list-msg" role="status"></p>
+            <ul id="list"></ul>
+          </section>
+
+          <!-- Daftar anggota: terpisah dari daftar konten di atas -->
+          <section class="card list-card only-anggota">
+            <h2>Anggota tersimpan</h2>
+            <div
+              class="tabs"
+              id="member-tabs"
+              role="group"
+              aria-label="Filter divisi"
+            ></div>
+            <p class="msg" id="member-list-msg" role="status"></p>
+            <ul id="member-list"></ul>
+          </section>
+
+          <!-- Daftar yang lolos seleksi: terpisah dari daftar konten dan anggota -->
+          <section class="card list-card only-seleksi">
+            <h2>Hasil seleksi</h2>
+            <p class="sel-status" id="seleksi-status" role="status" hidden></p>
+            <div
+              class="tabs"
+              id="seleksi-tabs"
+              role="group"
+              aria-label="Filter divisi"
+            ></div>
+            <p class="msg" id="seleksi-list-msg" role="status"></p>
+            <ul id="seleksi-list"></ul>
+            <div class="sel-foot">
+              <button
+                type="button"
+                class="btn ghost danger"
+                id="seleksi-hapus-semua"
+                hidden
+              >
+                Hapus semua
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

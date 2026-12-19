@@ -1,0 +1,211 @@
+/* Tambahan untuk bagian anggota di panel operator. Dimuat setelah admin.css. */
+
+/* ----- Satu halaman, dua tampilan: konten (berita dkk.) atau anggota ----- */
+#panel:not(.view-anggota) .only-anggota,
+#panel.view-anggota .only-konten {
+  display: none !important;
+}
+#panel.view-anggota #editor {
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+#panel.view-anggota #editor.member-editing {
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 3px rgba(242, 184, 36, 0.28),
+    var(--shadow);
+}
+
+/* ----- Formulir anggota ----- */
+.member-fields {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 1.3rem;
+  align-items: start;
+}
+.photo-col,
+.text-col {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+.photo-col input[type="file"] {
+  min-width: 0;
+  font-size: 0.85rem;
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: var(--green-soft);
+  border: 1.5px solid var(--line);
+  border-radius: 50% 50% 1.2rem 1.2rem / 34% 34% 1.2rem 1.2rem; /* sama dengan bingkai di halaman divisi */
+}
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+.frame.can-drag {
+  cursor: grab;
+  touch-action: none;
+  border-color: var(--gold);
+}
+.frame.can-drag:active {
+  cursor: grabbing;
+}
+
+/* Isi pop up profil: dikelompokkan terpisah dari data kartu */
+.profile-fields {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem 1.1rem;
+  background: #fbfcfa;
+  border: 1.5px dashed var(--line);
+  border-radius: 0.7rem;
+}
+.profile-fields .group-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.6rem;
+  font-weight: 600;
+}
+
+/* Foto lain: tiga petak berbentuk jendela lengkung, sama dengan deretan foto di pop up */
+.gal-field {
+  display: grid;
+  gap: 0.45rem;
+}
+.gal-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.gal-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  max-width: 24rem;
+}
+.slot {
+  position: relative;
+  min-width: 0;
+}
+.slot-pick {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: #fff;
+  border: 1.5px dashed #bfd0b8;
+  border-radius: 50% 50% 0.9rem 0.9rem / 34% 34% 0.9rem 0.9rem;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s,
+    border-color 0.15s;
+}
+.slot-pick:hover {
+  color: var(--green-dark);
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+.slot-pick:focus-within {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.slot-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+}
+.slot-empty .i {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.slot-pick img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.slot.has .slot-pick {
+  border-style: solid;
+  border-color: var(--line);
+}
+.slot.is-new .slot-pick {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(242, 184, 36, 0.28);
+}
+/* Input file disembunyikan, tapi tetap bisa difokus dengan Tab (petaknya yang menyala) */
+.slot-pick input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+}
+.slot-del {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.35rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--danger);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px -6px rgba(20, 38, 26, 0.6);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s,
+    border-color 0.15s;
+}
+.slot-del:hover {
+  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+.slot-del .i {
+  width: 1rem;
+  height: 1rem;
+}
+
+#member-list .th {
+  font-weight: 600;
+}
+#member-list .th img {
+  object-position: 50% 20%;
+}
+
+@media (max-width: 560px) {
+  .member-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .photo-col .frame {
+    max-width: 13rem;
+    justify-self: center;
+  }
+}

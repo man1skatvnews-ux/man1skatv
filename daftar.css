@@ -1,0 +1,175 @@
+/* Halaman pendaftaran kru (daftar.html). Warna dan huruf mengikuti style.css. */
+.daftar {
+  padding-top: 2rem;
+}
+.daftar-form,
+.daftar-ok {
+  max-width: 40rem;
+  padding: 1.8rem;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-top: 0.25rem solid var(--green);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.daftar-ok {
+  border-top-color: var(--gold);
+}
+.daftar-ok p {
+  margin: 0.4rem 0 1.4rem;
+  color: var(--muted);
+}
+.daftar-form label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.daftar-form input,
+.daftar-form select,
+.daftar-form textarea {
+  width: 100%;
+  margin-bottom: 1.1rem;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  color: var(--ink);
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+.daftar-form textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+.daftar-form input:focus,
+.daftar-form select:focus,
+.daftar-form textarea:focus {
+  outline: 0;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(26, 122, 31, 0.16);
+}
+.f-row {
+  display: grid;
+  gap: 0 1rem;
+}
+@media (min-width: 560px) {
+  .f-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.daftar-ket {
+  margin: -0.6rem 0 1.1rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.daftar-ket:empty {
+  display: none;
+}
+.daftar-alt {
+  max-width: 40rem;
+  margin-top: 1.2rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.daftar-alt a {
+  font-weight: 600;
+  color: var(--green-dark);
+  border-bottom: 2px solid var(--gold);
+}
+@media (max-width: 480px) {
+  .daftar-form,
+  .daftar-ok {
+    padding: 1.3rem 1.1rem;
+  }
+}
+
+/* ----- Hasil seleksi (hasil.html): kartu ala grafis TV, sama dengan kartu profil anggota ----- */
+.form-status.info {
+  color: var(--ink);
+  background-color: rgba(242, 184, 36, 0.24);
+}
+.hasil-kartu {
+  max-width: 40rem;
+  overflow: hidden;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-bottom: 0.35rem solid var(--gold);
+  border-radius: 0.9rem;
+  box-shadow: var(--shadow-up);
+}
+.hasil-blok {
+  padding: 1.4rem 1.5rem 1.5rem;
+  color: #fff;
+  background-color: var(--green-dark);
+  border-left: 0.4rem solid var(--red);
+}
+.hasil-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+.hasil-blok h2 {
+  margin: 0.2rem 0 0;
+  padding: 0;
+  font-size: clamp(2.2rem, 8vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.hasil-divisi {
+  display: inline-block;
+  margin: 0 0 0 1.4rem;
+  padding: 0.4rem 1.1rem;
+  font: 700 1.5rem / 1.1 var(--head);
+  color: var(--ink);
+  background-color: var(--gold);
+}
+.hasil-aksi {
+  padding: 1.2rem 1.5rem 1.5rem;
+}
+.hasil-blok {
+  animation: hasil-sapu 0.6s cubic-bezier(0.7, 0, 0.2, 1) backwards;
+}
+.hasil-divisi {
+  animation: hasil-sapu 0.5s cubic-bezier(0.7, 0, 0.2, 1) 0.25s backwards;
+}
+@keyframes hasil-sapu {
+  from {
+    clip-path: inset(-1rem 100% -1rem 0);
+  }
+  to {
+    clip-path: inset(-1rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hasil-blok,
+  .hasil-divisi {
+    animation: none;
+  }
+}
+
+/* Kartu hasil untuk yang tidak lolos: pola yang sama dengan kartu lolos, warnanya lebih tenang dan tepi bawahnya merah */
+.hasil-kartu.belum {
+  border-bottom-color: var(--red);
+}
+.hasil-kartu.belum .hasil-blok {
+  background-color: var(--ink);
+}
+.hasil-kartu.belum .hasil-label {
+  color: #ffb4b4;
+}
+.hasil-kartu.belum .hasil-divisi {
+  color: var(--ink);
+  background-color: #dfe7db;
+}
+.hasil-ket {
+  max-width: 32rem;
+  margin-bottom: 1.2rem;
+  color: var(--muted);
+}
+.hasil-ket a {
+  font-weight: 600;
+  color: var(--green-dark);
+  border-bottom: 2px solid var(--gold);
+}

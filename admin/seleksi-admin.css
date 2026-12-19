@@ -1,0 +1,176 @@
+/* Tambahan untuk bagian seleksi (hasil seleksi kru: lolos atau tidak lolos) di panel operator. Dimuat setelah admin.css dan anggota-admin.css. */
+
+/* ----- Satu halaman, tiga tampilan: konten, anggota, atau seleksi ----- */
+#panel:not(.view-seleksi) .only-seleksi,
+#panel.view-seleksi :is(.only-konten, .only-anggota) {
+  display: none !important;
+}
+#panel.view-seleksi #editor {
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+#panel.view-seleksi #editor.seleksi-editing {
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 3px rgba(242, 184, 36, 0.28),
+    var(--shadow);
+}
+
+/* ----- Formulir ----- */
+/* Formulirnya pendek, jadi tombol simpan tidak perlu menempel di dasar kartu */
+#seleksi .actions {
+  position: static;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+/* Tempel banyak nama sekaligus (memakai gaya <details> dari admin.css) */
+#seleksi-banyak textarea {
+  font-size: 0.95rem;
+  white-space: pre;
+  overflow-x: auto;
+}
+#seleksi-banyak .btn {
+  justify-self: start;
+}
+
+/* ----- Daftar ----- */
+.sel-status {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  background: var(--green-soft);
+  border: 1px solid #cfe5c9;
+  border-radius: 0.7rem;
+}
+.sel-status::before {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--green);
+  border-radius: 50%;
+}
+.sel-status.off {
+  color: #7a5600;
+  background: var(--gold-soft);
+  border-color: #f1d98f;
+}
+.sel-status.off::before {
+  background: #c27c0e;
+}
+
+#seleksi-list .th {
+  font-weight: 600;
+}
+
+.sel-foot {
+  display: flex;
+}
+.btn.ghost.danger {
+  color: var(--danger);
+  border-color: #f3c2c2;
+}
+.btn.ghost.danger:hover {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+
+/* ----- Pilihan hasil: Lolos / Tidak lolos (radio disembunyikan, yang tampil kotak pilihannya) ----- */
+.sel-pilih {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sel-pilih legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.sel-opsi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.sel-pilih .opt {
+  position: relative;
+  display: block;
+}
+.sel-pilih .opt input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+}
+.sel-pilih .opt span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: #f8faf6;
+  border: 1.5px solid var(--line);
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.sel-pilih .opt span::before {
+  content: "\2713";
+  font-weight: 700;
+}
+.sel-pilih .opt.no span::before {
+  content: "\2715";
+}
+.sel-pilih .opt span:hover {
+  border-color: #bfd0b8;
+}
+.sel-pilih .opt.ok input:checked + span {
+  color: var(--green-dark);
+  background: var(--green-soft);
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(26, 122, 31, 0.14);
+}
+.sel-pilih .opt.no input:checked + span {
+  color: #8f1b1b;
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.12);
+}
+.sel-pilih .opt input:focus-visible + span {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Lencana status di daftar */
+.sel-badge {
+  padding: 0.05rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: 99px;
+}
+.sel-badge.ok {
+  color: var(--green-dark);
+  background: var(--green-soft);
+  border-color: #cfe5c9;
+}
+.sel-badge.no {
+  color: #8f1b1b;
+  background: var(--danger-soft);
+  border-color: #f3c2c2;
+}

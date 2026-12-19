@@ -1,0 +1,551 @@
+/* ==========================================================
+   Animasi tambahan MAN1SKA TV.
+   Dimuat SETELAH style.css dan footer.css (di index.html lewat <link>, di halaman lain otomatis oleh animasi.js),
+   jadi menimpa gaya lama tanpa mengubah style.css.
+
+   Isinya:
+   1. Hero sederhana: satu foto kru (kami.webp) sebagai latar yang bergeser lebih lambat dari halaman
+      saat di-scroll (parallax), teks yang ikut naik lalu memudar, dan kata judul yang naik satu-satu.
+   2. Pita berita berjalan di dasar hero (isinya judul berita terbaru, diisi animasi.js).
+   3. Blok yang muncul menyapu/naik saat terlihat, tombol berkilau, kartu miring mengikuti kursor,
+      bilah progres scroll, cincin lensa di latar bagian.
+   Semua gerak dimatikan otomatis untuk pengunjung yang memilih "kurangi gerakan" di perangkatnya.
+
+   Mau parallax foto lebih kuat/lemah? Ubah angka data-speed pada <img class="hero-photo"> di index.html
+   dan samakan tinggi lebihnya di .hero-photo di bawah (speed 0.25 = tinggi lebih 25%).
+   Mau gerak lebih pelan/cepat? Cari angka detik (mis. 0.95s) pada @keyframes dan kelas di bawah.
+   ========================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* ===== Bilah progres scroll (di atas navbar) ===== */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), #ffd04d 70%, var(--red));
+  box-shadow: 0 0 10px rgba(242, 184, 36, 0.6);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Navbar sedikit menebal bayangannya setelah halaman digulir */
+.navbar {
+  transition:
+    box-shadow 0.3s,
+    background-color 0.3s;
+}
+.navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 26px rgba(15, 60, 20, 0.16);
+}
+
+/* ===== Kilau yang lewat saat tombol disorot ===== */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.btn:hover::after {
+  transform: translateX(130%);
+  transition: transform 0.75s var(--ease-out);
+}
+
+/* ==========================================================
+   1. HERO
+   ========================================================== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-bottom: calc(
+    var(--fade) + 5rem
+  ); /* sisakan ruang untuk pita berita di dasar */
+  background-color: #062c0b; /* terlihat sebentar sebelum foto selesai dimuat */
+  background-image: none; /* foto kini jadi lapisan .hero-photo (di style.css masih ada versi lamanya) */
+
+  /* Gradasi bawah hero yang mulai dan berakhir halus (bertahap), bukan garis lurus seperti di style.css.
+     Tingginya mengikuti --fade (di HP dipendekkan, lihat bagian "3. Layar kecil"). */
+  --fade-mask: linear-gradient(
+    #000 calc(100% - var(--fade)),
+    rgba(0, 0, 0, 0.92) calc(100% - var(--fade) * 0.85),
+    rgba(0, 0, 0, 0.74) calc(100% - var(--fade) * 0.68),
+    rgba(0, 0, 0, 0.5) calc(100% - var(--fade) * 0.5),
+    rgba(0, 0, 0, 0.26) calc(100% - var(--fade) * 0.32),
+    rgba(0, 0, 0, 0.09) calc(100% - var(--fade) * 0.15),
+    transparent
+  );
+  -webkit-mask-image: var(--fade-mask);
+  mask-image: var(--fade-mask);
+}
+.hero-text {
+  position: relative;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-scene > * {
+  position: absolute;
+}
+.px {
+  will-change: transform;
+}
+
+/* ----- Foto kru. Dibuat lebih tinggi dari hero (lebih 25% di atas) supaya masih menutupi hero
+   ketika bergeser turun saat di-scroll. Lebihnya harus >= data-speed. ----- */
+.hero-photo {
+  top: -25%;
+  left: 0;
+  width: 100%;
+  height: 125%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 35%;
+  animation: photo-in 1.2s ease-out both;
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ----- Lapisan hijau gelap di atas foto: tulisan putih tetap terbaca di foto seterang apa pun ----- */
+.hero-shade {
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 70% 50% at 50% 48%,
+      rgba(4, 26, 8, 0.45),
+      transparent 80%
+    ),
+    linear-gradient(rgba(6, 40, 10, 0.5), rgba(6, 40, 10, 0.88));
+}
+
+/* ----- Judul: kata naik satu-satu dari balik garis; "MAN1SKA TV" berkilau sesekali ----- */
+.hero h1 .w,
+.hero h1 .wi {
+  color: inherit;
+}
+.hero h1 .w {
+  display: inline-block;
+  vertical-align: top;
+  overflow: hidden;
+  padding: 0.06em 0.04em 0.14em;
+  margin: -0.06em -0.04em -0.14em;
+}
+.hero h1 .wi {
+  display: inline-block;
+  animation: word-up 0.95s var(--ease-out) backwards;
+  animation-delay: calc(0.2s + var(--i, 0) * 0.09s);
+}
+@keyframes word-up {
+  from {
+    opacity: 0;
+    transform: translateY(115%) rotate(5deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero h1 .gold {
+  color: var(--gold);
+  filter: drop-shadow(0 2px 3px rgba(1, 1, 3, 0.5));
+}
+.hero h1 .gold .wi {
+  color: transparent;
+  text-shadow: none;
+  background: linear-gradient(
+      105deg,
+      var(--gold) 0 40%,
+      #fff4c9 50%,
+      var(--gold) 60% 100%
+    )
+    100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation:
+    word-up 0.95s var(--ease-out) backwards,
+    shine 5.5s ease-in-out infinite;
+  animation-delay:
+    calc(0.2s + var(--i, 0) * 0.09s), calc(1.6s + var(--i, 0) * 0.18s);
+}
+@keyframes shine {
+  0% {
+    background-position: 100% 0;
+  }
+  32%,
+  100% {
+    background-position: 0 0;
+  }
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero h1 .gold .wi {
+    color: var(--gold);
+  }
+}
+
+.hero .hero-text > h1 {
+  animation: none;
+}
+.hero .hero-text > p {
+  animation: rise-in 0.9s var(--ease-out) 0.7s backwards;
+}
+.hero .hero-text > .cta {
+  animation: rise-in 0.9s var(--ease-out) 0.85s backwards;
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.4rem);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+/* Tombol di hero ikut tertarik pelan ke arah kursor (digerakkan animasi.js lewat properti translate) */
+.hero .btn.cta {
+  transition:
+    background-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s,
+    translate 0.4s var(--ease-out);
+}
+
+/* ----- Pita berita berjalan ----- */
+.ticker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--fade);
+  z-index: 4;
+  display: flex;
+  align-items: stretch;
+  height: 2.9rem;
+  overflow: hidden;
+  background-color: rgba(4, 26, 8, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(242, 184, 36, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  animation: ticker-in 0.9s var(--ease-out) 1s backwards;
+}
+@keyframes ticker-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tk-label {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 1.7rem 0 max(1rem, 7%);
+  font: italic 800 1.2rem / 1 var(--head);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background-color: var(--gold);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.9rem) 100%, 0 100%);
+}
+.tk-label i {
+  width: 0.6rem;
+  height: 0.6rem;
+  background-color: var(--red);
+  border-radius: 50%;
+  animation: live 2s ease-in-out infinite;
+}
+.tk-view {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 3rem,
+    #000 calc(100% - 3rem),
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 3rem,
+    #000 calc(100% - 3rem),
+    transparent
+  );
+}
+.tk-inner {
+  display: flex;
+  width: max-content;
+}
+.tk-inner.run {
+  animation: tk-move var(--tk-dur, 40s) linear infinite;
+}
+@keyframes tk-move {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker:hover .tk-inner,
+.ticker:focus-within .tk-inner {
+  animation-play-state: paused;
+}
+.tk-run {
+  flex: none;
+  display: flex;
+}
+.tk-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 3rem 0 0.4rem;
+  font:
+    600 1.05rem / 2.9rem "Barlow",
+    sans-serif;
+  color: #fff;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.tk-item::after {
+  content: "";
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  background-color: var(--gold);
+  transform: translateY(-50%) rotate(45deg);
+}
+a.tk-item:hover {
+  color: var(--gold);
+}
+.ticker :focus-visible {
+  outline-color: var(--gold);
+}
+
+/* ==========================================================
+   2. Bagian lain
+   ========================================================== */
+
+/* Judul bagian: kata naik satu-satu dari balik garis (kata dipecah animasi.js) */
+.rv-h .sw {
+  display: inline-block;
+  vertical-align: top;
+  overflow: hidden;
+  padding: 0.04em 0.02em 0.16em;
+  margin: -0.04em -0.02em -0.16em;
+}
+.rv-h .sw-in {
+  display: inline-block;
+  transform: translateY(112%) rotate(4deg);
+  transform-origin: 0 100%;
+}
+.rv-h.rv-on .sw-in {
+  transform: none;
+  transition: transform 0.9s var(--ease-out)
+    calc(var(--d, 0s) + var(--i, 0) * 0.07s);
+}
+
+/* Muncul: naik halus (teks) atau tersapu (gambar dan blok besar). Kelas .rv-* dipasang animasi.js */
+.rv {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+.rv.rv-on {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s var(--ease-out) var(--d, 0s),
+    transform 1s var(--ease-out) var(--d, 0s);
+}
+/* Awalnya disisakan potongan 1px: elemen yang terpotong total dianggap "tidak terlihat" oleh browser dan pemicunya tidak pernah jalan */
+.rv-wipe {
+  clip-path: inset(-2rem calc(100% - 1px) -2rem -2rem);
+}
+.rv-wipe.rv-on {
+  clip-path: inset(-2rem);
+  transition: clip-path 1.15s var(--ease-io) var(--d, 0s);
+}
+.rv-wipe-up {
+  clip-path: inset(calc(100% - 1px) -0.5rem -0.5rem -0.5rem);
+}
+.rv-wipe-up.rv-on {
+  clip-path: inset(-0.5rem);
+  transition: clip-path 1.1s var(--ease-io) var(--d, 0s);
+}
+
+/* Cincin lensa di latar bagian (berputar pelan, bergeser dengan kecepatan berbeda saat di-scroll) */
+.has-deco {
+  position: relative;
+  isolation: isolate;
+}
+.deco {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* memudar di tepi atas dan bawah bagian, supaya cincinnya tidak terpotong garis lurus */
+  -webkit-mask-image: linear-gradient(
+    transparent,
+    #000 18%,
+    #000 78%,
+    transparent
+  );
+  mask-image: linear-gradient(transparent, #000 18%, #000 78%, transparent);
+}
+.deco .ring {
+  position: absolute;
+  width: min(46rem, 90vw);
+  aspect-ratio: 1;
+  color: var(--c, var(--gold));
+  opacity: var(--o, 0.4);
+  will-change: transform;
+}
+.deco .ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: ring-spin 90s linear infinite;
+}
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.about .ring {
+  right: -15rem;
+  top: -5rem;
+}
+.divisi .ring {
+  --c: var(--green);
+  --o: 0.16;
+  left: -18rem;
+  top: 14%;
+}
+.contact .ring {
+  --o: 0.3;
+  right: -14rem;
+  bottom: -9rem;
+}
+
+/* Kartu berita: miring mengikuti kursor + cahaya emas di bawah kursor. Gambarnya bergeser saat daftarnya digeser. */
+#news-track .news-card:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg)) scale(1.03);
+}
+#news-track .news-card > img {
+  transform: translate3d(var(--ix, 0%), 0, 0) scale(1.15);
+  will-change: transform;
+}
+.program-card {
+  position: relative;
+}
+#news-track .news-card::before,
+.program-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    16rem circle at var(--mx, 50%) var(--my, 50%),
+    rgba(242, 184, 36, 0.22),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+#news-track .news-card:hover::before,
+.program-card:hover::before {
+  opacity: 1;
+}
+
+/* ==========================================================
+   3. Layar kecil
+   ========================================================== */
+@media (max-width: 700px) {
+  /* Gradasi bawah hero dipendekkan di HP supaya tidak ada area pudar yang terlalu lebar di bawah pita berita.
+     Pita berita dan padding bawah hero ikut menyesuaikan. Pita duduk tepat di atas gradasi ini (bottom: var(--fade)), jadi makin kecil
+     angkanya, makin turun pita ke dasar layar. Mau pita lebih turun lagi? Kecilkan (mis. 2rem). Mau lebih naik? Besarkan (mis. 4rem).
+     Jangan kurang dari 2rem: gradasi terlalu pendek membuat tepi bawah hero terlihat terpotong. */
+  .hero {
+    --fade: 2.5rem;
+  }
+  .ticker {
+    height: 2.5rem;
+  }
+  .tk-label {
+    padding-right: 1.4rem;
+    font-size: 1.05rem;
+  }
+  .tk-item {
+    font-size: 0.95rem;
+    line-height: 2.5rem;
+  }
+}
+
+/* ==========================================================
+   4. Pengunjung yang mematikan animasi di perangkatnya: semuanya diam, tetap rapi
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .ticker,
+  .deco .ring svg {
+    animation: none !important;
+  }
+  /* Foto tidak digeser, jadi tidak perlu lebih tinggi dari hero */
+  .hero-photo {
+    top: 0;
+    height: 100%;
+  }
+  .tk-inner {
+    width: auto;
+  }
+  .tk-run[aria-hidden="true"] {
+    display: none;
+  }
+  .scroll-progress {
+    transition: none;
+  }
+  .btn::after {
+    display: none;
+  }
+}

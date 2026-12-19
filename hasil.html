@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f5a16" />
+    <meta
+      name="description"
+      content="Cek hasil seleksi kru MAN1SKA TV dengan nomor WhatsApp yang kamu pakai saat mendaftar."
+    />
+    <meta name="robots" content="noindex" />
+    <title>Hasil seleksi - MAN1SKA TV</title>
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="footer.css" />
+    <link rel="stylesheet" href="navbar.css" />
+    <link rel="stylesheet" href="daftar.css" />
+    <script
+      defer
+      src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js"
+      integrity="sha384-qEqAs1VsN9WH2myXDbiP2wGGIttL9bMRZBKCl54ZnzpDlVqbYANP9vMaoT/wvQcf"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="script.js"></script>
+    <!-- hasil.js tidak memuat supabase-config.js sendiri, jadi urutan dua baris ini jangan ditukar -->
+    <script defer src="supabase-config.js"></script>
+    <script defer src="hasil.js"></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="navbar-logo"
+        ><img src="logo (1).webp" alt="MAN1SKA TV"
+      /></a>
+      <a href="index.html" class="back-btn"
+        ><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Kembali<span class="back-more"> ke beranda</span></a
+      >
+    </nav>
+
+    <header class="page-head">
+      <h1>Hasil seleksi</h1>
+      <p class="lead">
+        Masukkan nomor WhatsApp yang kamu pakai saat mendaftar untuk melihat
+        apakah kamu lolos seleksi kru MAN1SKA TV.
+      </p>
+    </header>
+
+    <section class="daftar">
+      <!-- hasil.js mengganti isi #hasil-isi dengan kartu hasil (atau pesan "belum ada pengumuman") -->
+      <div id="hasil-isi">
+        <form id="hasil-form" class="daftar-form">
+          <label for="h-wa">No. WhatsApp</label>
+          <input
+            id="h-wa"
+            name="wa"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="08xxx"
+            required
+          />
+          <p class="daftar-ket">
+            Tulis seperti 08123456789, sama dengan nomor di formulir
+            pendaftaran.
+          </p>
+          <button type="submit" class="btn">Cek hasil</button>
+          <p
+            id="hasil-status"
+            class="form-status"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-bottom">
+        <p class="credit">&copy; 2026 MAN1SKA TV. Semua hak dilindungi.</p>
+        <p class="credit">Kanal televisi MAN 1 Surakarta</p>
+      </div>
+    </footer>
+  </body>
+</html>

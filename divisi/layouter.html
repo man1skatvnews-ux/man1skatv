@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f5a16" />
+    <meta name="description" content="Layouter di MAN1SKA TV." />
+    <title>Layouter - MAN1SKA TV</title>
+    <link rel="icon" type="image/png" href="../icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../footer.css" />
+    <!-- Navbar kapsul dipasang langsung di sini supaya tidak berkedip; navbar.js juga akan memasangnya kalau lupa -->
+    <link rel="stylesheet" href="../navbar.css" />
+    <link rel="stylesheet" href="divisi.css" />
+    <script src="https://unpkg.com/feather-icons"></script>
+  </head>
+  <body class="dv">
+    <nav class="navbar">
+      <a href="../index.html#home" class="navbar-logo"
+        ><img src="../logo (1).webp" alt="MAN1SKA TV, ke beranda"
+      /></a>
+      <a class="back-btn" href="../index.html#divisi"
+        ><i data-feather="arrow-left"></i>Kembali<span class="back-more">
+          ke divisi</span
+        ></a
+      >
+    </nav>
+
+    <header class="dv-head">
+      <div>
+        <h1>Layouter</h1>
+        <p class="dv-lead">
+          Layouter mengurus tampilan visual MAN1SKA TV supaya rapi dan seragam,
+          dari poster sampai grafis di layar.
+        </p>
+      </div>
+      <div class="dv-badge" aria-hidden="true">
+        <i data-feather="layout"></i>
+      </div>
+
+      <!-- Foto kegiatan, 1 sampai 3. Ganti alamat src di bawah dengan foto kegiatan divisi ini.
+       Foto yang tidak ditemukan otomatis hilang. Mau 2 foto? Hapus satu baris figure. -->
+      <div class="dv-jendela" data-n="3">
+        <figure class="dv-jf">
+          <img
+            src="../gambar-program/recest.jpg"
+            alt="Foto kegiatan divisi Layouter (1 dari 3)"
+            width="800"
+            height="1000"
+            decoding="async"
+          />
+        </figure>
+        <figure class="dv-jf">
+          <img
+            src="../gambar-program/recest.jpg"
+            alt="Foto kegiatan divisi Layouter (2 dari 3)"
+            width="800"
+            height="1000"
+            decoding="async"
+          />
+        </figure>
+        <figure class="dv-jf">
+          <img
+            src="../gambar-program/recest.jpg"
+            alt="Foto kegiatan divisi Layouter (3 dari 3)"
+            width="800"
+            height="1000"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </header>
+
+    <!-- Isi di bawah ini draf. Sesuaikan dengan tugas asli di kru kalian. -->
+    <section class="dv-tugas" aria-labelledby="tugas-judul">
+      <div class="dv-kolom">
+        <h2 class="dv-h2" id="tugas-judul"><span>Tugas utama</span></h2>
+        <ul class="dv-tasks">
+          <li>Membuat poster, thumbnail, dan banner.</li>
+          <li>
+            Merancang grafis di layar, seperti judul berita dan nama narasumber.
+          </li>
+          <li>Menjaga warna, font, dan gaya agar sama di semua tayangan.</li>
+        </ul>
+      </div>
+
+      <div class="dv-kolom">
+        <h2 class="dv-h2" id="gear-judul"><span>Perlengkapan</span></h2>
+        <ul class="dv-gear" aria-labelledby="gear-judul">
+          <li>Komputer atau tablet grafis</li>
+          <li>Aplikasi desain</li>
+          <li>Pedoman warna dan font</li>
+          <li>Logo dan aset MAN1SKA TV</li>
+        </ul>
+        <a class="dv-lompat" href="#anggota"
+          ><i
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <polyline points="19 12 12 19 5 12" /></svg></i
+          ><span>Kenalan dengan anggotanya</span></a
+        >
+      </div>
+    </section>
+
+    <!-- Anggota divisi: diisi divisi.js dari panel operator (tombol Anggota) -->
+    <section class="dv-anggota" id="anggota" aria-labelledby="anggota-judul">
+      <h2 class="dv-h2" id="anggota-judul">
+        <span>Anggota <small id="dv-count"></small></span>
+      </h2>
+      <ul class="dv-grid" id="dv-grid"></ul>
+      <nav class="dv-lain" id="dv-lain" aria-label="Divisi lain"></nav>
+    </section>
+
+    <footer>
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="../index.html#home"
+            ><img class="footer-logo" src="../logo (1).webp" alt="MAN1SKA TV"
+          /></a>
+          <p class="footer-slogan">Bukan sekadar berita, tapi cerita kita.</p>
+          <p class="footer-about">
+            Kanal televisi MAN 1 Surakarta: kabar, karya, dan cerita madrasah
+            kita, dikerjakan bersama oleh kru MAN1SKA TV.
+          </p>
+          <div class="socials">
+            <a
+              href="https://instagram.com/man1skatv"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram @man1skatv"
+              ><i data-feather="instagram"></i
+            ></a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Menu footer">
+          <h3>Jelajahi</h3>
+          <ul>
+            <li><a href="../index.html#home">Beranda</a></li>
+            <li><a href="../index.html#about">Tentang kami</a></li>
+            <li><a href="../index.html#berita">Berita</a></li>
+            <li><a href="../index.html#tonton">Tonton</a></li>
+            <li><a href="../index.html#program">Program</a></li>
+            <li><a href="../index.html#divisi">Divisi</a></li>
+            <li class="saat-buka"><a href="../index.html#gabung">Gabung</a></li>
+            <li><a href="../index.html#contact">Kontak</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col">
+          <h3>Berita &amp; media</h3>
+          <ul>
+            <li><a href="../portal/semua-berita.html">Tulisan &amp; foto</a></li>
+            <li><a href="../portal/galeri-video.html">Galeri video</a></li>
+            <li><a href="../portal/galeri-instagram.html">Galeri Instagram</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-reach">
+          <h3>Hubungi kami</h3>
+          <ul class="footer-contact">
+            <li>
+              <i data-feather="map-pin"></i
+              ><span>MAN 1 Surakarta, Surakarta, Jawa Tengah</span>
+            </li>
+            <li>
+              <i data-feather="mail"></i
+              ><a href="mailto:emailkamu@gmail.com" data-email
+                >emailkamu@gmail.com</a
+              >
+            </li>
+            <li>
+              <i data-feather="instagram"></i
+              ><a
+                href="https://instagram.com/man1skatv"
+                target="_blank"
+                rel="noopener"
+                >@man1skatv</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="credit">&copy; 2026 MAN1SKA TV. Semua hak dilindungi.</p>
+        <p class="credit">Kanal televisi MAN 1 Surakarta</p>
+      </div>
+    </footer>
+
+    <script>
+      if (window.feather) feather.replace();
+    </script>
+    <!-- script.js memasang pencarian, navbar kapsul, dan menu HP -->
+    <script defer src="../script.js"></script>
+    <script defer src="../supabase-config.js"></script>
+    <script defer src="divisi.js" data-divisi="layouter"></script>
+  </body>
+</html>

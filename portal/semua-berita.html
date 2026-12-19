@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f5a16" />
+    <meta
+      name="description"
+      content="Semua liputan, vlog, dan dokumentasi MAN1SKA TV dalam bentuk tulisan dan foto. Klik salah satu untuk membaca selengkapnya."
+    />
+    <title>Berita selengkapnya - MAN1SKA TV</title>
+    <link rel="icon" type="image/png" href="../icon.png" />
+
+    <!-- Font: Barlow Condensed (judul, gaya grafis berita TV) + Barlow (isi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="portal.css" />
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script defer src="../script.js"></script>
+    <script defer src="../supabase-config.js"></script>
+    <script defer src="../berita-live.js"></script>
+    <script defer src="portal.js"></script>
+    <link rel="stylesheet" href="../footer.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="../index.html#home" class="navbar-logo"
+        ><img src="../logo (1).webp" alt="MAN1SKA TV"
+      /></a>
+      <a class="back-btn" href="../index.html#berita"
+        ><i data-feather="arrow-left"></i>Kembali<span class="back-more">
+          ke beranda</span
+        ></a
+      >
+    </nav>
+
+    <header class="page-head">
+      <h1>Berita selengkapnya</h1>
+      <p class="lead">
+        Semua liputan, vlog, dan dokumentasi MAN1SKA TV dalam bentuk tulisan dan
+        foto. Klik salah satu untuk membaca selengkapnya.
+      </p>
+    </header>
+
+    <!-- Pindah halaman: sama di ketiga halaman, hanya tanda aria-current="page" yang berbeda -->
+    <nav class="subnav" aria-label="Jenis berita">
+      <a href="semua-berita.html" aria-current="page"
+        ><i data-feather="file-text"></i>Tulisan &amp; foto</a
+      >
+      <a href="galeri-video.html"><i data-feather="youtube"></i>Video</a>
+      <a href="galeri-instagram.html"
+        ><i data-feather="instagram"></i>Instagram</a
+      >
+    </nav>
+
+    <section class="hub">
+      <div class="portal">
+        <div class="portal-main">
+          <!-- Sorotan, filter jenis, dan daftar "Terbaru" di sidebar dibuat otomatis oleh portal.js dari daftar di bawah. -->
+          <div class="feature" id="feature"></div>
+          <h2>Arsip Berita</h2>
+          <div
+            class="chips"
+            id="chips"
+            role="group"
+            aria-label="Filter jenis berita"
+          ></div>
+          <!-- Kartu dibuat otomatis oleh berita-live.js dari berita yang diunggah lewat panel operator (admin/).
+           Berita paling baru otomatis jadi Sorotan (diatur portal.js). -->
+          <div class="news-list" id="news-list">
+            <p class="empty-note">Memuat berita...</p>
+          </div>
+        </div>
+        <aside class="portal-side">
+          <div class="side-box">
+            <h3>Terbaru</h3>
+            <ol class="rank" id="rank"></ol>
+          </div>
+          <div class="side-box">
+            <h3>Ikuti kami</h3>
+            <div class="follow">
+              <a
+                href="https://instagram.com/man1skatv"
+                target="_blank"
+                rel="noopener"
+                ><i data-feather="instagram"></i>@man1skatv</a
+              >
+              <!-- Ganti href dengan link kanal YouTube MAN1SKA TV -->
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener"
+                ><i data-feather="youtube"></i>Kanal YouTube</a
+              >
+            </div>
+          </div>
+          <div class="side-promo">
+            <p class="promo-slogan">Bukan sekedar berita, tapi cerita kita.</p>
+            <a class="btn gold with-icon" href="../index.html#about"
+              >Kenali MAN1SKA TV<i data-feather="arrow-right"></i
+            ></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="#home"
+            ><img class="footer-logo" src="../logo (1).webp" alt="MAN1SKA TV"
+          /></a>
+          <p class="footer-slogan">Bukan sekedar berita, tapi cerita kita.</p>
+          <p class="footer-about">
+            Kanal televisi MAN 1 Surakarta: kabar, karya, dan cerita madrasah
+            kita, dikerjakan bersama oleh kru MAN1SKA TV.
+          </p>
+          <div class="socials">
+            <a
+              href="https://instagram.com/man1skatv"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram @man1skatv"
+              ><i data-feather="instagram"></i
+            ></a>
+            <a href="#" aria-label="YouTube"><i data-feather="youtube"></i></a>
+            <a href="#" aria-label="Facebook"
+              ><i data-feather="facebook"></i
+            ></a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Menu footer">
+          <h3>Jelajahi</h3>
+          <ul>
+            <li><a href="../#home">Beranda</a></li>
+            <li><a href="../#about">Tentang kami</a></li>
+            <li><a href="../#berita">Berita</a></li>
+            <li><a href="../#program">Program</a></li>
+            <li><a href="../#divisi">Divisi</a></li>
+            <li><a href="../#contact">Kontak</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col">
+          <h3>Berita &amp; media</h3>
+          <ul>
+            <li><a href="semua-berita.html">Tulisan &amp; foto</a></li>
+            <li><a href="galeri-video.html">Galeri video</a></li>
+            <li><a href="galeri-instagram.html">Galeri Instagram</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-reach">
+          <h3>Hubungi kami</h3>
+          <ul class="footer-contact">
+            <li>
+              <i data-feather="map-pin"></i
+              ><span>MAN 1 Surakarta, Surakarta, Jawa Tengah</span>
+            </li>
+            <li>
+              <i data-feather="mail"></i
+              ><a href="mailto:emailkamu@gmail.com" data-email
+                >emailkamu@gmail.com</a
+              >
+            </li>
+            <li>
+              <i data-feather="instagram"></i
+              ><a
+                href="https://instagram.com/man1skatv"
+                target="_blank"
+                rel="noopener"
+                >@man1skatv</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="credit">&copy; 2026 MAN1SKA TV. Semua hak dilindungi.</p>
+        <p class="credit">Kanal televisi MAN 1 Surakarta</p>
+      </div>
+    </footer>
+  </body>
+</html>

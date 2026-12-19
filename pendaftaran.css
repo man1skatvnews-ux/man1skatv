@@ -1,0 +1,48 @@
+/* ==========================================================
+   Saklar pendaftaran kru MAN1SKA TV.
+   Kelas "daftar-tutup" dipasang di <html> oleh pendaftaran.js ketika pendaftaran ditutup lewat panel operator.
+   Dimuat di index.html dan daftar.html lewat <link>; di halaman lain otomatis oleh pendaftaran.js.
+
+   Cara memakainya di HTML: beri kelas pada elemen yang mau diatur.
+     .saat-buka   hanya tampil selama pendaftaran DIBUKA  (tombol Daftar, formulir, link "Daftar di sini")
+     .saat-tutup  hanya tampil selama pendaftaran DITUTUP (pesan "Pendaftaran ditutup")
+   ========================================================== */
+
+.saat-tutup {
+  display: none;
+}
+html.daftar-tutup .saat-tutup {
+  display: block;
+}
+html.daftar-tutup .saat-buka {
+  display: none;
+}
+
+/* Beranda, bagian Gabung: ditutup, seluruh bagian ini hilang. Satu pengecualian: selama ada pengumuman hasil seleksi
+   yang masih berlaku (tombol #cek-hasil tampil, diatur berita-live.js), bagian ini tetap ada dengan pesan "ditutup"
+   dan tombol Cek hasil seleksi, supaya yang sudah mendaftar tetap bisa melihat hasilnya. */
+html.daftar-tutup .gabung:not(:has(#cek-hasil:not([hidden]))) {
+  display: none;
+}
+
+/* Halaman divisi: ajakan "Mau bergabung di Divisi ..." di bawah daftar anggota (dibuat anggota.js) */
+html.daftar-tutup .kru-gabung {
+  display: none;
+}
+
+/* Halaman daftar: kartu "Pendaftaran ditutup" memakai gaya kartu hasil seleksi (daftar.css) */
+.tutup-ket {
+  max-width: 30rem;
+  margin-bottom: 1.2rem;
+  color: var(--muted);
+}
+.tutup-ket a {
+  font-weight: 600;
+  color: var(--green-dark);
+  border-bottom: 2px solid var(--gold);
+}
+/* Batang merah di judul bagian (dipasang script.js ke semua h2) tidak dipakai di dalam kartu ini */
+.hasil-kartu h2.grow,
+.hasil-kartu h2.grow.in {
+  background: none;
+}

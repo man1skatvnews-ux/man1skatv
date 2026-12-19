@@ -1,0 +1,282 @@
+/* ==========================================================
+   Navbar kapsul MAN1SKA TV.
+   Bentuknya kapsul putih kaca yang melayang (bukan bilah selebar layar). Menu, warna, dan hover tetap
+   sama seperti sebelumnya; yang dirapikan:
+   - Menu desktop: satu garis emas yang meluncur ke menu yang sedang dibaca (digerakkan navbar.js; mau ikut kursor
+     juga? ubah IKUT_KURSOR di navbar.js), menggantikan garis kecil di tiap menu. Area klik tiap menu lebih lega, cincin fokus keyboard ikut membulat.
+   - Tombol cari dan hamburger seragam: bulat, 42px, hover sama.
+   - HP: ikon hamburger berubah jadi X saat menu terbuka; menu turun sebagai kartu bulat tepat di bawah kapsul
+     (dulu meluncur dari tepi kanan layar) dan, saat tertutup, tidak ikut terjangkau tombol Tab.
+   Menimpa gaya .navbar di style.css dan animasi.css. Awalan "html" di depan pemilih sengaja dipasang supaya
+   file ini selalu menang dari keduanya (tanpa !important), apa pun urutan dimuatnya.
+
+   Mau kapsul lebih tipis/tebal? Ubah --nav-pad. Mau lebih jauh dari tepi atas layar? Ubah --nav-gap.
+   Garis emas lebih tebal/tipis? Ubah height di .nav-marker. Titik pindah ke menu HP: 860px (ada juga di script.js dan style.css).
+   Tombol Kembali (halaman divisi, berita, program) menciut jadi lingkaran berpanah di layar 640px ke bawah: ubah angka 640px di bagian "Tombol Kembali".
+   ========================================================== */
+
+html .navbar {
+  --nav-gap: 0.7rem; /* jarak kapsul dari tepi atas layar */
+  --nav-pad: 0.45rem; /* ruang di atas dan bawah isi kapsul */
+  --nav-x: max(
+    0.6rem,
+    calc(7% - 1.1rem)
+  ); /* jarak kapsul dari tepi kiri/kanan: logo tetap sejajar dengan isi halaman */
+  --nav-in: 1.1rem; /* jarak isi dari ujung kapsul */
+  --nav-ease: cubic-bezier(
+    0.16,
+    1,
+    0.3,
+    1
+  ); /* gerak halus yang melambat di ujung */
+  --nav-btn: 2.6rem; /* ukuran tombol bulat (cari, hamburger) */
+
+  /* Bilah lamanya dibuang: yang tampil hanya kapsul (::before) dan isinya */
+  padding: calc(var(--nav-gap) + var(--nav-pad))
+    calc(var(--nav-x) + var(--nav-in)) var(--nav-pad);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  pointer-events: none; /* celah di sekitar kapsul tidak menghalangi klik ke halaman di bawahnya */
+}
+html .navbar.scrolled {
+  background: none;
+  box-shadow: none;
+} /* kelas "scrolled" dari animasi.js: efeknya dipindah ke kapsul di bawah */
+html .navbar > * {
+  pointer-events: auto;
+}
+
+/* ----- Kapsulnya ----- */
+html .navbar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: var(--nav-gap);
+  bottom: 0;
+  left: var(--nav-x);
+  right: var(--nav-x);
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 99px;
+  box-shadow:
+    0 0.5rem 1.5rem -0.6rem rgba(6, 40, 10, 0.4),
+    0 0.1rem 0.4rem rgba(6, 40, 10, 0.12);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  pointer-events: auto; /* kapsul terasa padat: klik di bagian kosongnya tidak tembus ke halaman */
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+/* Setelah halaman digulir: sedikit lebih pekat dan bayangannya lebih dalam (sama seperti navbar yang lama) */
+html .navbar.scrolled::before {
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 0.7rem 1.8rem -0.6rem rgba(6, 40, 10, 0.5),
+    0 0.1rem 0.4rem rgba(6, 40, 10, 0.16);
+}
+
+/* ----- Bentuk komponen di dalam kapsul ikut membulat ----- */
+html .navbar-logo {
+  border-radius: 0.5rem;
+} /* supaya cincin fokus keyboard tidak kotak */
+html .navbar .back-btn {
+  border-radius: 99px;
+  box-shadow: none;
+} /* tombol Kembali di halaman detail */
+
+/* ----- Tombol bulat: cari dan hamburger sama ukuran dan sama hover -----
+   (display hamburger diatur di bagian layar sempit, karena di desktop ia disembunyikan) */
+html .nav-search,
+html #hamburger-menu {
+  justify-content: center;
+  align-items: center;
+  width: var(--nav-btn);
+  height: var(--nav-btn);
+  padding: 0;
+  border-radius: 50%;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    transform 0.15s;
+}
+html .nav-search:hover,
+html #hamburger-menu:hover {
+  background-color: rgba(26, 122, 31, 0.1);
+}
+html #hamburger-menu[aria-expanded="true"] {
+  background-color: rgba(26, 122, 31, 0.1);
+}
+
+/* Penanda emas: dipasang navbar.js di dalam menu. Di layar sempit tidak dipakai (menunya berupa kartu). */
+html .nav-marker {
+  display: none;
+}
+
+/* ==========================================================
+   Layar lebar: menu di dalam kapsul
+   ========================================================== */
+@media (min-width: 861px) {
+  html .navbar-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Jarak antar menu pindah dari margin ke padding: tampilannya sama, tapi seluruh bidang itu bisa diklik */
+  html .navbar-nav a {
+    margin: 0;
+    padding: 0.4rem clamp(0.5rem, 1.2vw, 1rem);
+    border-radius: 99px;
+    transition: color 0.2s;
+  }
+  html .navbar-nav a::after {
+    display: none;
+  } /* garis per-menu diganti satu penanda yang meluncur */
+
+  /* Hanya kalau penanda ikut kursor (kelas .nav-follow dari navbar.js): hijau hanya untuk menu yang sedang
+     ditunjuk penanda, jadi saat kursor/keyboard di menu lain, menu "bagian yang sedang dibaca" kembali netral */
+  html
+    .navbar-nav.nav-follow:is(:hover, :has(a:focus-visible))
+    a[aria-current]:not(:hover, :focus-visible) {
+    color: inherit;
+  }
+
+  html .nav-marker {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: 0.2rem;
+    width: var(--mw, 0px);
+    height: 2px;
+    background-color: var(--gold);
+    border-radius: 2px;
+    opacity: 0;
+    transform: translateX(var(--mx, 0px));
+    pointer-events: none;
+    transition:
+      transform 0.45s var(--nav-ease),
+      width 0.45s var(--nav-ease),
+      opacity 0.2s;
+  }
+  html .nav-marker.on {
+    opacity: 1;
+  }
+  html .nav-marker.snap {
+    transition: none;
+  } /* penempatan pertama dan saat layar berubah: langsung, tanpa meluncur */
+}
+
+/* ==========================================================
+   Layar sempit: hamburger dan menu kartu
+   ========================================================== */
+@media (max-width: 860px) {
+  html #hamburger-menu {
+    display: grid;
+    place-items: center;
+  }
+  html .nav-search {
+    margin-right: 0.15rem;
+  }
+
+  /* Hamburger menjadi X: tiga garis bawaan ikon (urutan: tengah, atas, bawah) bergeser dan berputar.
+     Ikonnya dari Feather; kalau nanti ikon diganti, bagian ini cukup dihapus. */
+  html #hamburger-menu line {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      transform 0.3s var(--nav-ease),
+      opacity 0.15s;
+  }
+  html #hamburger-menu[aria-expanded="true"] line:nth-child(1) {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  html #hamburger-menu[aria-expanded="true"] line:nth-child(2) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  html #hamburger-menu[aria-expanded="true"] line:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Menu: kartu bulat yang turun dari bawah kapsul. Saat tertutup ia disembunyikan (visibility) supaya
+     menunya tidak bisa difokus lewat Tab; "visibility" baru berubah setelah animasi tutup selesai. */
+  html .navbar-nav {
+    top: calc(100% + 0.6rem);
+    right: var(--nav-x);
+    height: auto;
+    max-height: calc(100vh - 6rem);
+    max-height: calc(100dvh - 6rem);
+    padding: 0.4rem;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: 0 1rem 2rem -0.8rem rgba(6, 40, 10, 0.5);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem) scale(0.97);
+    transform-origin: 100% 0;
+    transition:
+      opacity 0.2s,
+      transform 0.3s var(--nav-ease),
+      visibility 0s linear 0.3s;
+  }
+  html .navbar-nav.active {
+    right: var(
+      --nav-x
+    ); /* style.css memasang right: 0 pada .active; kartunya disejajarkan dengan kapsul */
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+  html .navbar-nav a {
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.6rem;
+  }
+}
+
+/* ==========================================================
+   Tombol Kembali di layar sempit: tulisan disembunyikan, tinggal lingkaran emas dengan panah.
+   Dipasang di sini (bukan di style.css) karena navbar.css dimuat di semua halaman, jadi halaman divisi,
+   berita, dan program memakai bentuk yang sama tanpa mengubah HTML-nya. Tulisannya disembunyikan dengan
+   font-size: 0 (bukan display: none) supaya tetap terbaca pembaca layar; navbar.js juga memasang aria-label dan title.
+   Ukurannya sama dengan tombol cari dan hamburger (--nav-btn). Panahnya tidak bergeser saat disorot (hanya membesar sedikit), supaya tetap di tengah lingkaran.
+   ========================================================== */
+@media (max-width: 640px) {
+  html .navbar .back-btn {
+    justify-content: center;
+    gap: 0;
+    width: var(--nav-btn);
+    height: var(--nav-btn);
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+  }
+  html .navbar .back-btn {
+    flex: none; /* lingkaran tidak ikut menyempit jadi lonjong di HP yang sangat kecil */
+  }
+  html .navbar .back-btn svg {
+    width: 1.45rem;
+    height: 1.45rem;
+  } /* style.css memakai satuan em, yang jadi 0 di sini */
+  /* Di desktop panah bergeser ke kiri saat disorot (style.css). Di dalam lingkaran kecil geseran itu membuat panah
+     mepet ke tepi, dan di layar sentuh keadaan "disorot" menempel setelah ditap. Jadi di sini panah tidak bergeser,
+     hanya membesar sedikit. Mau lebih besar/kecil? Ubah 1.15. Mau tanpa efek sama sekali? Hapus aturan ini. */
+  html .navbar .back-btn:hover svg,
+  html .navbar .back-btn:focus-visible svg {
+    transform: scale(1.15);
+  }
+}
+
+/* Pengunjung yang mematikan animasi di perangkatnya: menu HP langsung muncul/hilang, penanda langsung pindah */
+@media (prefers-reduced-motion: reduce) {
+  html .navbar-nav,
+  html .nav-marker,
+  html #hamburger-menu line {
+    transition: none;
+  }
+}

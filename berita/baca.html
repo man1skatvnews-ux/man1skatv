@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f5a16" />
+    <title>Berita - MAN1SKA TV</title>
+    <link rel="icon" type="image/png" href="../icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script defer src="../script.js"></script>
+    <script defer src="../supabase-config.js"></script>
+    <script defer src="../berita-live.js"></script>
+    <link rel="stylesheet" href="../footer.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="../index.html#home" class="navbar-logo"
+        ><img src="../logo (1).webp" alt="MAN1SKA TV"
+      /></a>
+      <a class="back-btn" href="../index.html#berita"
+        ><i data-feather="arrow-left"></i>Kembali<span class="back-more">
+          ke berita</span
+        ></a
+      >
+    </nav>
+
+    <!-- Isi berita diisi otomatis oleh berita-live.js dari data panel operator -->
+    <div id="artikel">
+      <header class="page-head"><h1>Memuat berita...</h1></header>
+    </div>
+
+    <footer>
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="#home"
+            ><img class="footer-logo" src="../logo (1).webp" alt="MAN1SKA TV"
+          /></a>
+          <p class="footer-slogan">Bukan sekedar berita, tapi cerita kita.</p>
+          <p class="footer-about">
+            Kanal televisi MAN 1 Surakarta: kabar, karya, dan cerita madrasah
+            kita, dikerjakan bersama oleh kru MAN1SKA TV.
+          </p>
+          <div class="socials">
+            <a
+              href="https://instagram.com/man1skatv"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram @man1skatv"
+              ><i data-feather="instagram"></i
+            ></a>
+            <a href="#" aria-label="YouTube"><i data-feather="youtube"></i></a>
+            <a href="#" aria-label="Facebook"
+              ><i data-feather="facebook"></i
+            ></a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Menu footer">
+          <h3>Jelajahi</h3>
+          <ul>
+            <li><a href="../#home">Beranda</a></li>
+            <li><a href="../#about">Tentang kami</a></li>
+            <li><a href="../#berita">Berita</a></li>
+            <li><a href="../#program">Program</a></li>
+            <li><a href="../#divisi">Divisi</a></li>
+            <li><a href="../#contact">Kontak</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col">
+          <h3>Berita &amp; media</h3>
+          <ul>
+            <li>
+              <a href="../portal/semua-berita.html">Tulisan &amp; foto</a>
+            </li>
+            <li><a href="../portal/galeri-video.html">Galeri video</a></li>
+            <li>
+              <a href="../portal/galeri-instagram.html">Galeri Instagram</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col footer-reach">
+          <h3>Hubungi kami</h3>
+          <ul class="footer-contact">
+            <li>
+              <i data-feather="map-pin"></i
+              ><span>MAN 1 Surakarta, Surakarta, Jawa Tengah</span>
+            </li>
+            <li>
+              <i data-feather="mail"></i
+              ><a href="mailto:emailkamu@gmail.com" data-email
+                >emailkamu@gmail.com</a
+              >
+            </li>
+            <li>
+              <i data-feather="instagram"></i
+              ><a
+                href="https://instagram.com/man1skatv"
+                target="_blank"
+                rel="noopener"
+                >@man1skatv</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="credit">&copy; 2026 MAN1SKA TV. Semua hak dilindungi.</p>
+        <p class="credit">Kanal televisi MAN 1 Surakarta</p>
+      </div>
+    </footer>
+
+    <!-- Tombol Kembali: ikut asal pembaca.
+     - Dibuka dari beranda (atau pencarian, link langsung, tab baru): kembali ke beranda, bagian Berita (href bawaan di atas).
+     - Dibuka dari portal "Berita selengkapnya": kembali ke portal, lewat riwayat browser supaya halamannya dibuka di tempat tadi.
+     Halaman Program tidak disentuh: berita-live.js mengganti href-nya ke bagian Program, dan skrip ini hanya mengubah
+     tombol yang masih menuju beranda/Berita. -->
+    <script>
+      (() => {
+        const back = document.querySelector(".back-btn");
+        if (!back) return;
+        const PORTAL = /\/portal\/semua-berita(\.html)?$/;
+
+        // Datang dari portal? (halaman sebelumnya harus satu situs dengan halaman ini)
+        let dariPortal = false;
+        try {
+          const ref = document.referrer && new URL(document.referrer);
+          dariPortal =
+            !!ref &&
+            ref.origin === location.origin &&
+            PORTAL.test(ref.pathname);
+        } catch (err) {
+          /* referrer tidak terbaca: anggap bukan dari portal */
+        }
+        if (!dariPortal) return; // dari beranda dan lainnya: href bawaan (beranda) dipakai apa adanya
+
+        // Tombol masih menuju beranda/Berita (bukan Program)? Arahkan ke portal, jadi Ctrl+klik dan tab baru pun benar.
+        if (back.pathname.endsWith("/index.html") && back.hash === "#berita")
+          back.setAttribute("href", "../portal/semua-berita.html");
+
+        back.addEventListener("click", (e) => {
+          // Biarkan klik khusus (tab baru, jendela baru, klik tengah) berjalan seperti link biasa
+          if (
+            e.defaultPrevented ||
+            e.button !== 0 ||
+            e.metaKey ||
+            e.ctrlKey ||
+            e.shiftKey ||
+            e.altKey
+          )
+            return;
+          if (!PORTAL.test(back.pathname) || history.length < 2) return; // bukan tombol ke portal, atau tidak ada riwayat: pakai href
+          e.preventDefault();
+          history.back();
+        });
+      })();
+    </script>
+  </body>
+</html>
