@@ -990,49 +990,5 @@ details[open] summary::after {
     font-size: 1.25rem;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* ----- Pemisah di daftar konten: draf dan yang sudah terbit ----- */
-#list li.sec {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.3rem 0 0.35rem;
-  font-weight: 700;
-  color: var(--green-dark);
-  background: none;
-  border: 0;
-  border-bottom: 2px solid var(--line);
-  border-radius: 0;
-  animation: none;
-}
-#list li.sec:hover {
-  transform: none;
-  box-shadow: none;
-}
-#list li.sec.draf {
-  color: #7a5600;
-  border-color: var(--gold);
-}
-#list li.sec.terbit:not(:first-child) {
-  margin-top: 1rem;
-}
-#list li.sec b {
-  padding: 0 0.55rem;
-  font-size: 0.8rem;
-  background: var(--green-soft);
-  border-radius: 99px;
-}
-#list li.sec.draf b {
-  background: var(--gold-soft);
-}
+/* ===== HP: ringkasan dan pemilih jenis dibuat lebih ringkas =====
+   Ditaruh setelah blok 520px di atas 
