@@ -78,6 +78,18 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
+
+  /* Pita berita duduk tepat di atas gradasi bawah hero (bottom: var(--fade)). Supaya saat halaman baru dibuka pita itu
+     rendah di dasar layar dan gradasinya belum kelihatan, tinggi hero dibuat = tinggi layar + tinggi gradasi - --tk-gap.
+     Hasilnya gradasi tersembunyi di bawah tepi layar (baru muncul saat halaman digulir) dan pita berhenti --tk-gap
+     di atas tepi layar. Di layar yang pendek, tinggi hero mengikuti isinya, jadi pita tidak menimpa tulisan.
+     Pita mau lebih turun? Kecilkan --tk-gap (mis. 0.5rem). Mau lebih naik? Besarkan (mis. 2rem).
+     --fade = tinggi gradasi di desktop (di HP lebih pendek, lihat bagian "3. Layar kecil"). */
+  --fade: 6rem;
+  --tk-gap: 1rem;
+  min-height: 100vh;
+  min-height: calc(100vh + var(--fade) - var(--tk-gap));
+  min-height: calc(100svh + var(--fade) - var(--tk-gap));
   padding-bottom: calc(
     var(--fade) + 5rem
   ); /* sisakan ruang untuk pita berita di dasar */
@@ -503,11 +515,12 @@ a.tk-item:hover {
    ========================================================== */
 @media (max-width: 700px) {
   /* Gradasi bawah hero dipendekkan di HP supaya tidak ada area pudar yang terlalu lebar di bawah pita berita.
-     Pita berita dan padding bawah hero ikut menyesuaikan. Pita duduk tepat di atas gradasi ini (bottom: var(--fade)), jadi makin kecil
-     angkanya, makin turun pita ke dasar layar. Mau pita lebih turun lagi? Kecilkan (mis. 2rem). Mau lebih naik? Besarkan (mis. 4rem).
-     Jangan kurang dari 2rem: gradasi terlalu pendek membuat tepi bawah hero terlihat terpotong. */
+     Pita berita dan padding bawah hero ikut menyesuaikan. Jarak pita dari tepi bawah layar saat halaman baru dibuka
+     diatur --tk-gap (lihat bagian "1. Hero"): kecilkan kalau mau pita lebih turun, besarkan kalau mau lebih naik.
+     Jangan buat --fade kurang dari 2rem: gradasi terlalu pendek membuat tepi bawah hero terlihat terpotong. */
   .hero {
     --fade: 2.5rem;
+    --tk-gap: 0.75rem;
   }
   .ticker {
     height: 2.5rem;
