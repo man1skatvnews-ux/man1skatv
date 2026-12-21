@@ -1,8 +1,9 @@
 /* ===== Footer berisi, versi ringkas =====
    Dimuat setelah style.css. Isinya sama (merek, menu, jalan pintas berita, kontak), tapi disusun rapat:
    - merek: logo dan ikon sosial sebaris, tulisan dikecilkan
-   - daftar menu "Jelajahi" dibuat 2 kolom
-   - di layar sempit semuanya tersusun ke bawah dengan daftar 2 kolom
+   - desktop: empat kolom. Tablet (700-1099px): sama, tapi sedikit lebih rapat.
+   - HP (699px ke bawah): lebih ringkas lagi. Logo dan ikon dikecilkan, "Jelajahi" jadi 3 kolom,
+     "Berita & media" sebaris, lalu "Hubungi kami".
    Kalau mau lebih longgar/rapat, ubah angka padding footer dan jarak (gap) di bawah. */
 
 footer {
@@ -62,7 +63,8 @@ footer :focus-visible {
   color: rgba(255, 255, 255, 0.82);
 }
 
-/* Ikon sosial: lingkaran kecil, sejajar dengan logo */
+/* Ikon sosial (Instagram, YouTube, TikTok): lingkaran kecil, sejajar dengan logo.
+   Ikonnya ada di HTML footer tiap halaman (blok <div class="socials">); link YouTube dan TikTok di sana masih sementara. */
 .footer-brand .socials {
   grid-area: socials;
   justify-self: end;
@@ -193,10 +195,10 @@ footer :focus-visible {
 /* ===== Layar lebar: empat kolom, merek di kiri ===== */
 @media (min-width: 1100px) {
   .footer-main {
-    grid-template-columns: minmax(17rem, 1.7fr) minmax(0, 1.4fr) minmax(
+    grid-template-columns: minmax(17rem, 1.7fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(
         0,
-        1fr
-      ) minmax(0, 1.3fr);
+        1.3fr
+      );
   }
   .footer-brand {
     grid-column: auto;
@@ -207,43 +209,156 @@ footer :focus-visible {
   }
 }
 
-/* ===== HP dan tablet kecil: dua kolom (Jelajahi | Berita & media), kontak selebar layar di bawahnya.
-   Baris menu agak lega supaya enak ditap. ===== */
-@media (max-width: 699px) {
-  .footer-main {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .footer-brand,
-  .footer-reach {
-    grid-column: 1 / -1;
-  }
-  .footer-col li + li {
-    margin-top: 0.35rem;
-  }
-  .footer-col li {
-    line-height: 1.5;
-  }
-}
-
-/* ===== HP kecil: sedikit lebih rapat ===== */
-@media (max-width: 480px) {
+/* ===== Tablet (700-1099px): susunannya sama, hanya sedikit lebih rapat dari desktop ===== */
+@media (min-width: 700px) and (max-width: 1099px) {
   footer {
     margin-top: 3rem;
-    padding-top: 1.8rem;
+    padding: 1.8rem 7% 1rem;
   }
   .footer-main {
-    gap: 1.4rem;
+    gap: 1.2rem 1.6rem;
+  }
+  .footer-brand {
+    row-gap: 0.55rem;
+  }
+  .footer-logo {
+    height: 2.5rem;
   }
   .footer-slogan {
     font-size: 1.25rem;
   }
   .footer-about {
-    display: none;
-  } /* di HP sudah ada slogan dan kontak; hapus baris ini kalau paragraf mau tetap tampil */
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
   .footer-col h3 {
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.55rem;
     font-size: 1.3rem;
   }
+  .footer-col li + li {
+    margin-top: 0.15rem;
+  }
+  .footer-bottom {
+    margin-top: 1.2rem;
+    padding-top: 0.8rem;
+  }
+}
+
+/* ===== HP dan tablet kecil (699px ke bawah): ringkas =====
+   Susunan: merek di atas; "Jelajahi" selebar layar dalam 3 kolom; "Berita & media" sebaris (turun kalau tidak muat);
+   "Hubungi kami" di bawahnya. Mau lebih besar lagi? Naikkan angka rem di bawah.
+   Pemilih "nav.footer-col" = kolom Jelajahi, ".footer-col:not(nav)" = kolom Berita & media. */
+@media (max-width: 699px) {
+  footer {
+    margin-top: 2.5rem;
+    padding: 1.5rem 7% 0.9rem;
+  }
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+
+  /* Merek: logo dan ikon dikecilkan */
+  .footer-brand {
+    row-gap: 0.5rem;
+  }
+  .footer-logo {
+    height: 2.3rem;
+  }
+  .footer-slogan {
+    font-size: 1.1rem;
+  }
+  .footer-about {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  .footer-brand .socials {
+    gap: 0.4rem;
+  }
+  .footer-brand .socials a {
+    width: 2rem;
+    height: 2rem;
+  }
+  .footer-brand .socials svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  /* Judul dan daftar menu */
+  .footer-col h3 {
+    margin-bottom: 0.45rem;
+    font-size: 1.15rem;
+  }
+  .footer-col h3::after {
+    width: 1.5rem;
+    height: 2px;
+    margin-top: 0.2rem;
+  }
+  .footer-col ul {
+    font-size: 0.92rem;
+  }
+  .footer-col li {
+    line-height: 1.5;
+  }
+  .footer-col li + li {
+    margin-top: 0.15rem;
+  }
+
+  /* Jelajahi: tiga kolom. Layar sangat sempit otomatis jadi dua kolom. */
+  nav.footer-col:not(.footer-reach) ul {
+    columns: 5.5rem 3;
+    column-gap: 1rem;
+  }
+  /* Berita & media: tiga tautan pendek berjajar, turun ke baris berikutnya kalau tidak muat */
+  .footer-col:not(nav):not(.footer-reach) ul {
+    columns: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.1rem;
+  }
+  .footer-col:not(nav):not(.footer-reach) li + li {
+    margin-top: 0;
+  }
+
+  /* Kontak */
+  .footer-col .footer-contact {
+    font-size: 0.88rem;
+  }
+  .footer-contact li {
+    gap: 0.5rem;
+  }
+  .footer-contact svg {
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.22rem;
+  }
+
+  /* Baris bawah */
+  .footer-bottom {
+    gap: 0.1rem 1rem;
+    margin-top: 1rem;
+    padding-top: 0.7rem;
+  }
+  .footer-bottom .credit {
+    font-size: 0.78rem;
+  }
+}
+
+/* ===== HP kecil: lebih rapat sedikit lagi ===== */
+@media (max-width: 480px) {
+  footer {
+    margin-top: 2rem;
+    padding-top: 1.3rem;
+  }
+  .footer-main {
+    gap: 1rem;
+  }
+  .footer-slogan {
+    font-size: 1.05rem;
+  }
+  .footer-about {
+    display: none;
+  } /* di HP sudah ada slogan dan kontak; hapus baris ini kalau paragraf mau tetap tampil */
   .footer-bottom {
     padding-right: 2.8rem;
   }
